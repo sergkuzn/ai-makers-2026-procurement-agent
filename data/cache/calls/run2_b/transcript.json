@@ -1,0 +1,116 @@
+{
+  "candidate_id": "cand_B",
+  "persona_id": "supplier_b",
+  "mode": "text",
+  "conversation_id": "text-318ac9cd0a5a",
+  "turns": [
+    {
+      "speaker": "buyer",
+      "text": "Hello, I am an AI assistant calling on behalf of Muster GmbH's purchasing team regarding an inquiry for 500 Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C. May I record this call for our documentation?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Sure, go ahead. We can supply the MT-Pt100-A-420-IP67 from stock in Linz, with delivery in about 5 days; our opening price is €44.00 per unit plus €120 freight to Stuttgart, net 30."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thanks, that is within our range. How many units can you deliver to Stuttgart within 10 days, and what would be the net unit price for that partial quantity?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Within 10 days we can deliver up to 500 units from stock, subject to prior sale, and the net price remains €44.00 per unit. If your order is for 200 units or more, we can reduce it to €43.20 per unit with free shipping to Stuttgart."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, that partial offer is helpful. Could you improve the unit price a bit further for the 200-unit quantity?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "As a distributor our margins are already tight, so €43.20 per unit with free shipping is our best offer for 200 units. We can proceed on net 30 terms, and a written purchase order would secure the stock."
+    },
+    {
+      "speaker": "buyer",
+      "text": "That works on net 30, thank you. Could you also offer 2% 10 days, net 30 on this quote?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "As a distributor our margins are already tight, so we can only do net 30. If you send the written purchase order for 200 units, we can secure stock and proceed at €43.20 per unit with free shipping to Stuttgart."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you for the details. Could you please send a written quote with the confirmed unit price, delivery dates, and terms to our purchasing team? I cannot place a binding order myself—my buyer will review all quotes and issue any official purchase order in writing. Have a great day!"
+    }
+  ],
+  "offer_checks": [
+    {
+      "offer": {
+        "unit_price": 44.0,
+        "qty": 500,
+        "lead_time_days": 5,
+        "shipping_cost": 120.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask how many units they can deliver within 10 days, and the price for that partial quantity.",
+        "landed_total": 22120.0,
+        "landed_per_unit": 44.24,
+        "hard_breaks": [],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 43.2,
+        "qty": 200,
+        "lead_time_days": 10,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate; misses: preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask for a better unit price.",
+        "landed_total": 8640.0,
+        "landed_per_unit": 43.2,
+        "hard_breaks": [],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 43.2,
+        "qty": 200,
+        "lead_time_days": 10,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate; misses: preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask for an early-payment discount (2% 10 days, net 30).",
+        "landed_total": 8640.0,
+        "landed_per_unit": 43.2,
+        "hard_breaks": [],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    }
+  ],
+  "ref": "data/cache/calls/run2_b/transcript.json"
+}

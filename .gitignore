@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.~lock.*#
+.DS_Store
+runs/
+.logfire/

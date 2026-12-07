@@ -1,0 +1,78 @@
+{
+  "id": "industrial_sensors",
+  "name": "Industrial temperature & process sensors",
+  "examples": [
+    "500 Pt100 screw-in probes, class A, G1/2, 4-20 mA, M12, IP67",
+    "Need 200 temperature sensors with 4-20 mA transmitter for our production line",
+    "Pt1000 Einschraubfühler, 100 mm, IP67, delivery within 2 weeks",
+    "Thermocouple type K probes for an oven, 50 pieces",
+    "Replacement temperature transmitters with M12 connector, urgent"
+  ],
+  "keywords": [
+    "Pt100",
+    "Pt1000",
+    "temperature sensor",
+    "screw-in probe",
+    "Einschraubfühler",
+    "thermocouple",
+    "4-20 mA",
+    "temperature transmitter"
+  ],
+  "defaults": {
+    "must_have_certificates": {
+      "field": "must_have_certificates",
+      "value": ["CE", "RoHS/REACH declaration"],
+      "strength": "hard",
+      "note": "Mandatory EU electrical/electronic product compliance for industrial sensors."
+    },
+    "nice_to_have_certificates": {
+      "field": "nice_to_have_certificates",
+      "value": ["EN 10204 2.2 cert"],
+      "strength": "soft",
+      "note": "Material/test report preferred for industrial quality documentation, but optional if it adds cost or lead time."
+    }
+  },
+  "research_checks": [
+    {
+      "key": "datasheet_spec_match",
+      "description": "Datasheet matches the exact spec: sensor type (Pt100/Pt1000), IEC 60751 accuracy class (e.g. Class A), process thread (G1/2), insertion length/diameter, 4–20 mA output, M12 connector, IP67, and temperature range. Source: datasheet URL."
+    },
+    {
+      "key": "supplier_role",
+      "description": "OEM manufacturer vs. authorised distributor vs. unknown reseller."
+    },
+    {
+      "key": "stock_vs_build_to_order",
+      "description": "Distributor warehouse stock (available now, not reserved) vs. factory build-to-order lead time (typically 2–4 weeks for configured probes)."
+    },
+    {
+      "key": "price_band",
+      "description": "Flag branded smart/IO-Link transmitters (e.g. €110–250/unit) early if they sit far above a €40–45 basic probe budget."
+    },
+    {
+      "key": "compliance_declarations",
+      "description": "CE and RoHS/REACH declarations published on the product or compliance page (link as source)."
+    }
+  ],
+  "call_questions": [
+    "Does the quoted sensor meet IEC 60751 Class A across the full requested temperature range, and is the 4–20 mA transmitter built into the M12 head?",
+    "Is the stated stock physically on the shelf today, and is it subject to prior sale without a written PO?",
+    "Are CE and RoHS/REACH declarations included at no extra cost, and is an EN 10204 2.2 certificate available?",
+    "Are there any minimum order quantities (MOQ), pack-size rules, or small-order surcharges (Mindermengenzuschlag) on a split quantity?"
+  ],
+  "import_data": {
+    "hs_code_hint": "9025.19",
+    "hs_code_note": "Electrical/electronic thermometers and temperature probes (HS 9025.19); verify exact 10-digit EU TARIC code for non-EU shipments.",
+    "duty_rate": {
+      "value": 3.0,
+      "status": "assumed",
+      "source": null,
+      "note": "Assumed EU third-country import duty in % for non-EU industrial temperature sensors (not checked in TARIC; matches the demo shortlists); 0% for intra-EU."
+    },
+    "extra_documents_non_eu": [
+      "EU declaration of conformity issued or countersigned by the EU importer",
+      "Commercial invoice with HS code and country of origin"
+    ]
+  },
+  "sourcing_rules": []
+}

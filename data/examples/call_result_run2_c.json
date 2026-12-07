@@ -1,0 +1,38 @@
+{
+  "candidate_id": "cand_C",
+  "persona_id": "supplier_c",
+  "mode": "text",
+  "conversation_id": "conv_run2_c",
+  "transcript_ref": "runs/transcripts/conv_run2_c.json",
+  "recording_consent": true,
+  "stock_now": 1200,
+  "max_qty_in_time": 500,
+  "unit_price_first": 49.0,
+  "unit_price_final": 47.5,
+  "price_tiers": [
+    {
+      "min_qty": 500,
+      "unit_price": 47.5,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 0.0,
+  "incoterm": "DAP",
+  "transport_mode": "courier",
+  "lead_time_days": 3,
+  "payment_terms": {
+    "net_days": 30,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "unit price €49.00 → €47.50 (project price)"
+  ],
+  "alternatives_offered": [],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "EN 10204 2.2 certificate not offered"
+  ],
+  "summary": "EuroComponents: 500 from stock in 3 days by express, €47.50 with free shipping, net 30 (€23,750)."
+}

@@ -1,0 +1,147 @@
+{
+  "plans": [
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_B",
+          "qty": 500,
+          "unit_price": 43.2,
+          "shipping": 0.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 21600.0,
+      "lead_time_days": 5,
+      "scores": {
+        "landed_cost": 9.09,
+        "delivery_certainty": 7.5,
+        "technical_fit": 10.0,
+        "supplier_reliability": 10.0,
+        "commercial_terms": 6.0
+      },
+      "total_score": 8.19,
+      "split_explanation": "",
+      "deviations": [
+        {
+          "field": "preferred_payment_terms",
+          "origin": "default",
+          "detail": "Company default 2% 10 days, net 30; B offers net 30 only"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by B"
+        }
+      ],
+      "assumptions": [
+        "B's 500 units are not reserved until a written PO arrives"
+      ]
+    },
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_A",
+          "qty": 300,
+          "unit_price": 41.9,
+          "shipping": 150.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        },
+        {
+          "candidate_id": "cand_B",
+          "qty": 200,
+          "unit_price": 43.2,
+          "shipping": 0.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 21360.0,
+      "lead_time_days": 10,
+      "scores": {
+        "landed_cost": 10.0,
+        "delivery_certainty": 5.0,
+        "technical_fit": 10.0,
+        "supplier_reliability": 9.14,
+        "commercial_terms": 8.4
+      },
+      "total_score": 6.92,
+      "split_explanation": "Thermo-Sensorik (A) is the cheapest but can deliver only 300 units within 10 days; Messtechnik Vertrieb (B) supplies the other 200 from stock.",
+      "deviations": [
+        {
+          "field": "preferred_supplier_types",
+          "origin": "inferred",
+          "detail": "Assumed preference for distributors with stock; A is a manufacturer"
+        },
+        {
+          "field": "preferred_payment_terms",
+          "origin": "default",
+          "detail": "Company default 2% 10 days, net 30; B offers net 30 only"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by A and B"
+        }
+      ],
+      "assumptions": [
+        "B's stock is not reserved until a written PO arrives"
+      ]
+    },
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_C",
+          "qty": 500,
+          "unit_price": 47.5,
+          "shipping": 0.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 23750.0,
+      "lead_time_days": 3,
+      "scores": {
+        "landed_cost": 0.95,
+        "delivery_certainty": 8.5,
+        "technical_fit": 10.0,
+        "supplier_reliability": 10.0,
+        "commercial_terms": 6.0
+      },
+      "total_score": 6.42,
+      "split_explanation": "",
+      "deviations": [
+        {
+          "field": "preferred_payment_terms",
+          "origin": "default",
+          "detail": "Company default 2% 10 days, net 30; C offers net 30 only"
+        },
+        {
+          "field": "preferred_supplier_types",
+          "origin": "inferred",
+          "detail": "Assumed preference for distributors with stock; C is a catalogue supplier"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by C"
+        }
+      ],
+      "assumptions": []
+    }
+  ],
+  "weights_used": {
+    "landed_cost": 0.25,
+    "delivery_certainty": 0.36,
+    "technical_fit": 0.11,
+    "supplier_reliability": 0.21,
+    "commercial_terms": 0.07
+  },
+  "recommended_plan_index": 0,
+  "reasoning": "Weighted towards delivery certainty (36%) and reliability (21%) because you said it is urgent and critical. Messtechnik Vertrieb (B) has all 500 in stock and delivers in 5 days for €21,600. Splitting 300 from Thermo-Sensorik (A, it cannot deliver more within 10 days) and 200 from B would save €240 but means two shipments and up to 10 days. EuroComponents (C) is fastest, 3 days, for €23,750 (+€2,150). Shenzhen TempTech and Czujniki were not called: they are outside DACH.",
+  "needs_decision": [],
+  "gaps": [
+    "No supplier offered an EN 10204 2.2 certificate"
+  ]
+}

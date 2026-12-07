@@ -1,0 +1,42 @@
+{
+  "candidate_id": "cand_D",
+  "persona_id": "supplier_d",
+  "mode": "voice",
+  "conversation_id": "conv_run1_d",
+  "transcript_ref": "runs/transcripts/conv_run1_d.json",
+  "recording_consent": true,
+  "stock_now": 800,
+  "max_qty_in_time": 500,
+  "unit_price_first": 31.5,
+  "unit_price_final": 32.5,
+  "price_tiers": [
+    {
+      "min_qty": 500,
+      "unit_price": 32.5,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 900.0,
+  "incoterm": "DAP",
+  "transport_mode": "air",
+  "lead_time_days": 12,
+  "payment_terms": {
+    "net_days": 30,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "30% prepayment dropped, in exchange for +€1.00/unit",
+    "air freight €900, 12 days, instead of sea freight (5+ weeks)"
+  ],
+  "alternatives_offered": [
+    "Sea freight at no extra cost, 5+ weeks"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "RoHS declaration is only 'available on request': get it in writing",
+    "Import duties not discussed; supplier says they are the buyer's matter"
+  ],
+  "summary": "Shenzhen TempTech quoted €31.50 EXW with 30% prepayment; after the agent refused prepayment (company policy) it dropped it for +€1/unit: €32.50, air freight €900 DAP Stuttgart, 12 days, net 30."
+}

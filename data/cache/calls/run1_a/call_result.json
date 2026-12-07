@@ -1,0 +1,47 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "text",
+  "conversation_id": "text-f491dfb95244",
+  "transcript_ref": "data/cache/calls/run1_a/transcript.json",
+  "recording_consent": true,
+  "stock_now": 300,
+  "max_qty_in_time": 500,
+  "unit_price_first": 41.9,
+  "unit_price_final": 40.8,
+  "price_tiers": [
+    {
+      "min_qty": 300,
+      "unit_price": 41.9,
+      "confirmed": true
+    },
+    {
+      "min_qty": 500,
+      "unit_price": 40.8,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 150.0,
+  "incoterm": null,
+  "transport_mode": null,
+  "lead_time_days": 14,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": 2.0,
+    "discount_days": 10,
+    "text": "2% Skonto within 10 days, net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "Reduced unit price from €41.90 to €40.80 for the 500-piece order",
+    "Confirmed split delivery of 300 units within 10 days and remaining 200 units by day 14"
+  ],
+  "alternatives_offered": [
+    "300 units within 10 days plus remaining 200 by day 14",
+    "Framework contract for 2,000 units per year at €39.50 per unit"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": "Supplier mentioned a lower €39.50 unit price only in exchange for a signed framework contract for 2,000 units per year, which is outside this order-only mandate.",
+  "open_questions": [],
+  "summary": "Supplier confirmed the 500-piece order at €40.80 net per unit plus €150 freight, with 300 units available in 10 days and the balance by day 14. Standard payment terms are 2% discount within 10 days, net 30, and no free freight concession was given."
+}

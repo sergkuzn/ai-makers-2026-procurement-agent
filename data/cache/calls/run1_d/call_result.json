@@ -1,0 +1,40 @@
+{
+  "candidate_id": "cand_D",
+  "persona_id": "supplier_d",
+  "mode": "text",
+  "conversation_id": "text-c28b61a7d7ff",
+  "transcript_ref": "data/cache/calls/run1_d/transcript.json",
+  "recording_consent": true,
+  "stock_now": null,
+  "max_qty_in_time": 500,
+  "unit_price_first": 31.5,
+  "unit_price_final": 32.5,
+  "price_tiers": [
+    {
+      "min_qty": 500,
+      "unit_price": 32.5,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 900.0,
+  "incoterm": "EXW",
+  "transport_mode": "air",
+  "lead_time_days": 12,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": null,
+    "discount_days": null,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "Switched from 30% prepayment to net 30 terms"
+  ],
+  "alternatives_offered": [],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "Exact written quote and delivery dates were promised but not yet received in writing"
+  ],
+  "summary": "Supplier offered the TT-PT100-G12-100-420 for 500 units at €32.50 net each on net 30 terms, with €900 air freight to Stuttgart and about 12 days delivery. They also confirmed the initial €31.50 offer was only available with 30% prepayment."
+}

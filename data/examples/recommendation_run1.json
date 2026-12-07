@@ -1,0 +1,150 @@
+{
+  "plans": [
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_D",
+          "qty": 500,
+          "unit_price": 32.5,
+          "shipping": 900.0,
+          "duties": 487.5,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 17637.5,
+      "lead_time_days": 12,
+      "scores": {
+        "landed_cost": 10.0,
+        "delivery_certainty": 5.71,
+        "technical_fit": 6.67,
+        "supplier_reliability": 3.75,
+        "commercial_terms": 6.0
+      },
+      "total_score": 7.44,
+      "split_explanation": "",
+      "deviations": [
+        {
+          "field": "preferred_payment_terms",
+          "origin": "default",
+          "detail": "Company default 2% 10 days, net 30; D offers net 30 only"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by D"
+        }
+      ],
+      "assumptions": [
+        "Import duty of 3% on the goods value (€487.50) is our estimate, not checked in TARIC",
+        "D's RoHS/REACH declaration is only 'available on request': get it in writing before ordering"
+      ]
+    },
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_A",
+          "qty": 500,
+          "unit_price": 40.8,
+          "shipping": 150.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 20550.0,
+      "lead_time_days": 14,
+      "scores": {
+        "landed_cost": 4.01,
+        "delivery_certainty": 5.0,
+        "technical_fit": 10.0,
+        "supplier_reliability": 8.57,
+        "commercial_terms": 10.0
+      },
+      "total_score": 5.31,
+      "split_explanation": "",
+      "deviations": [
+        {
+          "field": "target_unit_net",
+          "origin": "stated",
+          "detail": "Your €40 target; A lands at €41.10/unit"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by A"
+        }
+      ],
+      "assumptions": []
+    },
+    {
+      "lines": [
+        {
+          "candidate_id": "cand_B",
+          "qty": 500,
+          "unit_price": 43.2,
+          "shipping": 0.0,
+          "duties": 0.0,
+          "price_confirmed": true
+        }
+      ],
+      "landed_total": 21600.0,
+      "lead_time_days": 5,
+      "scores": {
+        "landed_cost": 1.85,
+        "delivery_certainty": 8.21,
+        "technical_fit": 10.0,
+        "supplier_reliability": 10.0,
+        "commercial_terms": 6.0
+      },
+      "total_score": 4.35,
+      "split_explanation": "",
+      "deviations": [
+        {
+          "field": "target_unit_net",
+          "origin": "stated",
+          "detail": "Your €40 target; B lands at €43.20/unit"
+        },
+        {
+          "field": "preferred_payment_terms",
+          "origin": "default",
+          "detail": "Company default 2% 10 days, net 30; B offers net 30 only"
+        },
+        {
+          "field": "preferred_supplier_types",
+          "origin": "inferred",
+          "detail": "Assumed preference for manufacturers; B is a distributor"
+        },
+        {
+          "field": "nice_to_have_certificates",
+          "origin": "default",
+          "detail": "EN 10204 2.2 certificate (category default) not offered by B"
+        }
+      ],
+      "assumptions": [
+        "B's 500 units are not reserved until a written PO arrives"
+      ]
+    }
+  ],
+  "weights_used": {
+    "landed_cost": 0.52,
+    "delivery_certainty": 0.19,
+    "technical_fit": 0.11,
+    "supplier_reliability": 0.11,
+    "commercial_terms": 0.07
+  },
+  "recommended_plan_index": 0,
+  "reasoning": "Weighted towards cost (52%) because you asked for the cheapest option. Shenzhen TempTech (D) delivers all 500 by air in 12 days for €17,637.50 landed: €32.50/unit (it dropped its 30% prepayment demand for +€1/unit), €900 air freight and an estimated 3% import duty. That is €2,912.50 below Thermo-Sensorik (A, €20,550, 14 days, all certificates verified) and €3,962.50 below Messtechnik Vertrieb (B, €21,600, 5 days from stock). Before ordering from D, get its RoHS declaration in writing; it is only 'available on request'. Needs your decision: A offers €39.50 (€19,900) only with a 2,000-unit/year framework contract, which is outside my mandate.",
+  "needs_decision": [
+    {
+      "candidate_ids": [
+        "cand_A"
+      ],
+      "description": "Thermo-Sensorik at €39.50/unit with a 2,000-unit/year framework contract",
+      "landed_total": 19900.0,
+      "reason": "Needs a commitment beyond this order, which only you can make. Still €2,262.50 more than D."
+    }
+  ],
+  "gaps": [
+    "D's RoHS/REACH declaration in writing",
+    "Import duty rate for D (3% is an estimate)"
+  ]
+}

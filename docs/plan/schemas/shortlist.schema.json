@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "CalledSupplier": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "persona_id": {
+          "description": "Demo stand-in persona, e.g. supplier_a",
+          "title": "Persona Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "persona_id",
+        "reason"
+      ],
+      "title": "CalledSupplier",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/SupplierType"
+        },
+        "country": {
+          "description": "ISO country code, e.g. DE; region groups come from it",
+          "title": "Country",
+          "type": "string"
+        },
+        "contact": {
+          "$ref": "#/$defs/Contact"
+        },
+        "product": {
+          "$ref": "#/$defs/ProductMatch"
+        },
+        "found_by": {
+          "description": "The search query that surfaced it",
+          "title": "Found By",
+          "type": "string"
+        },
+        "unit_price_hint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stock_hint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact_int_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lead_time_hint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact_int_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Days to our site"
+        },
+        "certificates": {
+          "items": {
+            "$ref": "#/$defs/Fact_str_"
+          },
+          "title": "Certificates",
+          "type": "array"
+        },
+        "transport_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact_TransportMode_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duty_rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fact_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Non-EU only, in %, from the category's import_data"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "country",
+        "product",
+        "found_by"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Contact": {
+      "additionalProperties": false,
+      "properties": {
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "title": "Contact",
+      "type": "object"
+    },
+    "FactStatus": {
+      "enum": [
+        "verified",
+        "assumed"
+      ],
+      "title": "FactStatus",
+      "type": "string"
+    },
+    "Fact_TransportMode_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/TransportMode"
+        },
+        "status": {
+          "$ref": "#/$defs/FactStatus"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL, \"call:<conversation_id>\" or null",
+          "title": "Source"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Fact[TransportMode]",
+      "type": "object"
+    },
+    "Fact_float_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/FactStatus"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL, \"call:<conversation_id>\" or null",
+          "title": "Source"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Fact[float]",
+      "type": "object"
+    },
+    "Fact_int_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/FactStatus"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL, \"call:<conversation_id>\" or null",
+          "title": "Source"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Fact[int]",
+      "type": "object"
+    },
+    "Fact_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FactStatus"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL, \"call:<conversation_id>\" or null",
+          "title": "Source"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Fact[str]",
+      "type": "object"
+    },
+    "ProductMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "part_no": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part No"
+        },
+        "spec_match": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None = not checked",
+          "title": "Spec Match"
+        },
+        "spec_notes": {
+          "default": "",
+          "title": "Spec Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProductMatch",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "called": {
+          "items": {
+            "$ref": "#/$defs/CalledSupplier"
+          },
+          "minItems": 1,
+          "title": "Called",
+          "type": "array"
+        },
+        "reserves": {
+          "items": {
+            "$ref": "#/$defs/SelectionNote"
+          },
+          "title": "Reserves",
+          "type": "array"
+        },
+        "rejected": {
+          "items": {
+            "$ref": "#/$defs/SelectionNote"
+          },
+          "title": "Rejected",
+          "type": "array"
+        }
+      },
+      "required": [
+        "called"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "SelectionNote": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "reason"
+      ],
+      "title": "SelectionNote",
+      "type": "object"
+    },
+    "SupplierType": {
+      "enum": [
+        "manufacturer",
+        "distributor",
+        "catalogue"
+      ],
+      "title": "SupplierType",
+      "type": "string"
+    },
+    "TransportMode": {
+      "enum": [
+        "road",
+        "air",
+        "sea",
+        "courier"
+      ],
+      "title": "TransportMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Research output; `selection` is filled by the select step.",
+  "properties": {
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "minItems": 1,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "selection": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Selection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "replayed_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Replayed From"
+    }
+  },
+  "required": [
+    "candidates"
+  ],
+  "title": "Shortlist",
+  "type": "object"
+}

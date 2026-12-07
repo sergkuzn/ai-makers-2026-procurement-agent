@@ -1,0 +1,43 @@
+[project]
+name = "procurement-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "elevenlabs>=2.81.0",
+    "langgraph>=1.2.25",
+    "logfire>=6.2.0",
+    "pycountry>=26.2.16",
+    "pydantic>=2.14.4",
+    "pydantic-ai-slim[anthropic,openai]>=2.79.0",
+    "python-dotenv>=1.2.4",
+    "python-telegram-bot>=22.8",
+    "sounddevice>=0.5.6",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 99
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "ANN", "B", "A", "SIM", "TC"]
+
+[tool.ruff.lint.flake8-type-checking]
+# Pydantic resolves field annotations at runtime: their imports must stay real imports.
+runtime-evaluated-base-classes = ["pydantic.BaseModel", "app.contracts.Contract"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

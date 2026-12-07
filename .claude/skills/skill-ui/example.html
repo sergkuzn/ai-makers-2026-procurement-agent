@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>skill-ui — UI for the mAIkers community</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="references/tokens.css">
+<link rel="stylesheet" href="references/starter.css">
+<link rel="stylesheet" href="references/overrides.css">
+<style>
+  /* Page-local only: the strip at the top and the swatches below.
+     Nothing here is part of the design system. */
+
+  .demo-note { background: var(--soft); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .demo-note p { color: var(--fg2); font-size: 13px; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw figure { margin: 0; }
+  .sw .chip { height: 56px; border-radius: 10px; border: 1px solid var(--line); }
+  .sw figcaption { font-size: 12px; margin-top: 6px; }
+  .sw code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--mute); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap hdr">
+    <a class="logo" href="#"><img src="assets/logo-hell.png" alt="AI Impact Network"></a>
+    <nav class="nav">
+      <a class="nl on" href="#">Events</a>
+      <a class="nl" href="#">Community</a>
+      <a class="nl" href="#">Consulting</a>
+      <span class="lang"><a class="on" href="#">DE</a><a href="#">EN</a></span>
+      <a class="btn sm ghost" href="#">Log in</a>
+      <a class="btn sm pri join" href="#">Join Now</a>
+      <details class="mnav">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <div>
+          <a href="#">Events</a>
+          <a href="#">Community</a>
+          <a href="#">Consulting</a>
+          <a href="#">Join Now</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<div class="demo-note">
+  <div class="wrap">
+    <p><b>Every component you compose pages from, on one page.</b> If something in your project looks different from what is here, your setup is off — check the stylesheet order and that Outfit and Inter are actually loading. The fonts load from <code>assets/fonts/</code>, so this page is in Outfit and Inter wherever you open it, <code>file://</code> included. See <code>references/setup.md</code>.</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<!-- No .photo here: it hardcodes an image this skill does not ship. A hero
+     without a photo needs the .solo override in the <style> block above,
+     or it renders with an empty second column. See components.md. -->
+<section class="hero solo">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Munich's AI community. <em class="grad">For your company.</em></h1>
+      <p class="lede">This is the one gradient word on the page. Every heading below it is plain navy — that is rule 5, and this file obeys it.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#">Join the community</a>
+        <a class="btn ghost" href="#">Next event</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">01 · Typography</p>
+        <h2>Outfit speaks up, Inter explains</h2>
+      </div>
+      <a class="btn ghost" href="#">Ghost action</a>
+    </div>
+
+    <div class="stack-lg">
+      <div class="stack">
+        <h1>Hero headline, Outfit 800, 40–66px fluid</h1>
+        <p class="fg2" style="font-size:17px; max-width:46ch;">Lead paragraph, Inter 17px in <code class="mono">--fg2</code>. Find AI talent, make your company visible in the scene.</p>
+        <p>Body text, Inter 15px, line height 1.6. Host a meetup at your office or sponsor an event.</p>
+        <p class="small mute">Small 13px muted — captions and timestamps.</p>
+        <p class="tiny mute">Tiny 12px muted.</p>
+      </div>
+
+      <p class="small mute">Placeholder values. This skill says how a key figure looks, never what goes in it.</p>
+      <div class="kpis">
+        <div class="kpi"><span>Label</span><b class="num grad">1,234</b><small>optional sub-caption</small></div>
+        <div class="kpi"><span>Label</span><b class="num grad">56</b></div>
+        <div class="kpi"><span>Label</span><b class="num grad">78</b></div>
+        <div class="kpi"><span>Label</span><b class="num grad">90</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOUR ============ -->
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">02 · Colour</p>
+        <h2>White carries, navy speaks</h2>
+      </div>
+    </div>
+    <div class="sw">
+      <figure><div class="chip" style="background:var(--grad)"></div><figcaption><b>Gradient</b><br><code>--grad</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--blue)"></div><figcaption><b>Blue</b><br><code>--blue</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--cyan)"></div><figcaption><b>Cyan</b><br><code>--cyan</code> · text, links</figcaption></figure>
+      <figure><div class="chip" style="background:var(--teal)"></div><figcaption><b>Teal</b><br><code>--teal</code> · never text</figcaption></figure>
+      <figure><div class="chip" style="background:var(--navy)"></div><figcaption><b>Navy</b><br><code>--navy</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--ink)"></div><figcaption><b>Ink</b><br><code>--ink</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--fg2)"></div><figcaption><b>Text 2</b><br><code>--fg2</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--mute)"></div><figcaption><b>Muted</b><br><code>--mute</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--line2)"></div><figcaption><b>Line strong</b><br><code>--line2</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--line)"></div><figcaption><b>Line</b><br><code>--line</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--soft)"></div><figcaption><b>Ice blue</b><br><code>--soft</code></figcaption></figure>
+      <figure><div class="chip" style="background:var(--bg)"></div><figcaption><b>White</b><br><code>--bg</code></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUTTONS & PILLS ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">03 · Buttons and pills</p>
+        <h2>Round buttons, calm cards</h2>
+      </div>
+    </div>
+
+    <div class="stack-lg">
+      <div class="stack">
+        <p class="eyebrow">Buttons — at most one navy or gradient per section</p>
+        <div class="hstack">
+          <a class="btn navy" href="#">Book a call →</a>
+          <a class="btn pri" href="#">Join the Community →</a>
+          <a class="btn ghost" href="#">Next event</a>
+          <button class="btn sm">Small</button>
+          <button class="btn danger">Delete event</button>
+          <button class="btn" disabled>Disabled</button>
+          <button class="linkbtn">Link button</button>
+          <button class="linkbtn bad">Destructive link</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <p class="eyebrow">Pills — fills carry dark text</p>
+        <div class="hstack">
+          <span class="pill p-ok dot">Confirmed</span>
+          <span class="pill p-warn dot">Waitlist</span>
+          <span class="pill p-bad dot">Cancelled</span>
+          <span class="pill p-cyan">Invitation only</span>
+          <span class="pill p-grey dot">Draft</span>
+          <span class="pill">Neutral</span>
+        </div>
+      </div>
+
+      <div class="stack">
+        <p class="eyebrow">Avatars</p>
+        <div class="hstack">
+          <span class="av">LH</span>
+          <span class="av round">AJ</span>
+          <span class="av logo-av"><img src="assets/mark.png" alt=""></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">04 · Cards</p>
+        <h2>One idea per card</h2>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <article class="feat">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Find talent &amp; experts</h3>
+        <p>Meet AI developers, data scientists and consultants at our meetups.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
+        <h3>Become visible</h3>
+        <p>Host a meetup in your offices or sponsor an event.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Implement AI</h3>
+        <p>From process analysis to the finished solution, with the network's experts.</p>
+      </article>
+    </div>
+
+    <div style="height:18px"></div>
+
+    <div class="grid2">
+      <article class="ecard">
+        <div class="im" style="background:var(--navy)"><span class="pill p-ok dot">Published</span></div>
+        <div class="body">
+          <h3>Agents in production</h3>
+          <div class="meta">
+            <div><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 14 Jan 2027</div>
+            <div>Munich · Celonis</div>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="price">€0 <small>Members</small></span>
+          <span class="btn sm">Book ticket</span>
+        </div>
+      </article>
+
+      <div class="platform">
+        <p class="eyebrow">Large panel</p>
+        <h3 style="font-size:22px; margin:10px 0">24px radius, soft navy shadow</h3>
+        <p class="fg2">Use <code class="mono">.platform</code> for a block that has to carry weight on its own — a feature explanation, a call to action, a summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">05 · Forms</p>
+        <h2>Panels, fields, actions</h2>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <form class="panel stack">
+        <div class="fsec-h">
+          <div>
+            <h3>Your profile</h3>
+            <p>Other members can see this.</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fn">First name</label>
+            <input id="fn" class="inp" value="Lena">
+          </div>
+          <div class="field">
+            <label for="ln">Last name</label>
+            <input id="ln" class="inp" value="Hoffmann">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="em">Email</label>
+          <input id="em" class="inp" type="email" placeholder="name@company.de">
+          <p class="hint">We only use this for tickets and the newsletter.</p>
+        </div>
+
+        <div class="field">
+          <label for="ro">Role</label>
+          <select id="ro" class="inp">
+            <option>Data Scientist</option>
+            <option>Engineer</option>
+            <option>Founder</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bio">About you</label>
+          <textarea id="bio" class="inp" rows="3">Working on retrieval systems.</textarea>
+        </div>
+
+        <label class="check"><input type="checkbox" checked> Show me in the member directory</label>
+
+        <div class="form-actions">
+          <span class="note">Saved automatically</span>
+          <button class="btn ghost" type="button">Cancel</button>
+          <button class="btn pri" type="button">Save</button>
+        </div>
+      </form>
+
+      <div class="stack">
+        <div class="panel stack">
+          <h3>Radio cards</h3>
+          <div class="radio-cards">
+            <label class="rc"><input type="radio" name="vis" checked><b>Public</b><span>Anyone can see the event.</span></label>
+            <label class="rc"><input type="radio" name="vis"><b>Unlisted</b><span>Only people with the link.</span></label>
+            <label class="rc"><input type="radio" name="vis"><b>Invitation only</b><span>Guests you invite yourself.</span></label>
+          </div>
+        </div>
+
+        <div class="panel stack">
+          <h3>Switches</h3>
+          <label class="switch">
+            <span><b>Newsletter</b><span class="d">Events and AI news from Munich.</span></span>
+            <span class="toggle"><input type="checkbox" checked><i></i></span>
+          </label>
+          <label class="switch">
+            <span><b>Discoverable</b><span class="d">Other members can find your profile.</span></span>
+            <span class="toggle"><input type="checkbox"><i></i></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TABLES, FEEDBACK ============ -->
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">06 · Tables and feedback</p>
+        <h2>Data and state</h2>
+      </div>
+    </div>
+
+    <div class="stack-lg">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Event</th><th>Status</th><th class="r">Tickets</th><th class="r">Revenue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Agents in production</td><td><span class="pill p-ok dot">Published</span></td><td class="r num">128</td><td class="r num">€0</td></tr>
+            <tr><td>Semantic AI meets Agents</td><td><span class="pill p-grey dot">Completed</span></td><td class="r num">94</td><td class="r num">€1,880</td></tr>
+            <tr><td>Wine tasting</td><td><span class="pill p-bad dot">Cancelled</span></td><td class="r num">0</td><td class="r num">€0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stack">
+        <div class="notice info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>Informational notice. Tells the reader something they need, without alarm.</div>
+        </div>
+        <div class="notice ok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          <div>Saved. The change is live.</div>
+        </div>
+        <div class="notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div>Warning. Something needs attention but nothing broke.</div>
+        </div>
+        <div class="notice bad" role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <div>The code has expired. Request a new one.</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel stack">
+          <h3>Capacity</h3>
+          <div class="hstack" style="flex-wrap:nowrap">
+            <div class="bar"><i style="width:72%"></i></div>
+            <span class="tiny num">128/178</span>
+          </div>
+          <p class="small mute">Token example: <span class="tok">ain_live_7f3a…</span></p>
+        </div>
+
+        <div class="empty">
+          <p>No events published yet.</p>
+          <a class="btn ghost" href="#">Create an event</a>
+        </div>
+      </div>
+
+      <details class="box">
+        <summary>Collapsible section</summary>
+        <p class="fg2" style="margin-top:12px">Use <code class="mono">details.box</code> for secondary detail that most readers do not need open.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY & PROSE ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">07 · Gallery and prose</p>
+        <h2>Real people, real events</h2>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <figure style="background:linear-gradient(160deg,var(--navy),var(--blue))"><figcaption>Full house at the meetup</figcaption></figure>
+      <figure style="background:linear-gradient(160deg,var(--blue),var(--cyan))"><figcaption>Panel</figcaption></figure>
+      <figure style="background:linear-gradient(160deg,var(--cyan),var(--navy))"><figcaption>Networking</figcaption></figure>
+      <figure style="background:linear-gradient(160deg,var(--fg2),var(--ink))"><figcaption>Host venue</figcaption></figure>
+      <figure style="background:linear-gradient(160deg,var(--navy),var(--fg2))"><figcaption>Munich</figcaption></figure>
+    </div>
+
+    <div class="narrow prose html" style="margin-top:40px">
+      <h3>Prose</h3>
+      <p>Long-form text goes inside <code>.prose</code> within <code>.narrow</code>, which caps the measure at 760px so lines stay readable.</p>
+      <p>Links look <a href="#">like this</a>. Lists, quotes and headings inside prose pick up the same type scale as the rest of the page.</p>
+      <ul><li>First item</li><li>Second item</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROWS, LOGOS, DATES ============ -->
+<section class="band soft">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <p class="eyebrow">08 · Rows, logos and dates</p>
+        <h2>The rest of the vocabulary</h2>
+      </div>
+    </div>
+
+    <div class="stack-lg">
+
+      <div class="stack">
+        <p class="eyebrow">Offer rows — a list of linked options</p>
+        <div class="offers">
+          <a class="offer" href="#">
+            <div class="row">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+              <div>
+                <h3>Host a meetup</h3>
+                <p>Open your office for an evening, 60 to 120 guests.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="th" style="background-image:linear-gradient(160deg,var(--navy),var(--blue))"></div>
+          </a>
+          <a class="offer" href="#">
+            <div class="row">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></div>
+              <div>
+                <h3>Sponsor an event</h3>
+                <p>Your logo on the stage, the page and the invitation.</p>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="th" style="background-image:linear-gradient(160deg,var(--cyan),var(--navy))"></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="stack">
+        <p class="eyebrow">Partner logos — original or dark version, never tinted</p>
+        <div class="sponsors">
+          <div class="sp">Partner one</div>
+          <div class="sp">Partner two</div>
+          <div class="sp">Partner three</div>
+          <div class="sp">Partner four</div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <p class="eyebrow">Date badge and plain rows — .datebox, .trow</p>
+        <div class="panel">
+          <div class="panel-h">
+            <h3>Next up</h3>
+            <a class="btn sm ghost" href="#">All events</a>
+          </div>
+          <div class="trow">
+            <div class="hstack" style="gap:14px">
+              <div class="datebox"><b>23</b><span>Apr</span></div>
+              <div>
+                <b>Agents in production</b>
+                <p class="small mute">Celonis, Munich · 18:30</p>
+              </div>
+            </div>
+            <span class="pill p-ok dot">Published</span>
+          </div>
+          <div class="trow">
+            <div class="hstack" style="gap:14px">
+              <div class="datebox"><b>07</b><span>Mai</span></div>
+              <div>
+                <b>Semantic AI meets Agents</b>
+                <p class="small mute">JetBrains, Munich · 19:00</p>
+              </div>
+            </div>
+            <span class="pill p-grey dot">Draft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <p class="eyebrow">Four across — .grid4</p>
+        <div class="grid4">
+          <article class="feat"><h3>Show up</h3><p>Come to a meetup.</p></article>
+          <article class="feat"><h3>Skill up</h3><p>Learn from the talks.</p></article>
+          <article class="feat"><h3>Scale up</h3><p>Build with the people you met.</p></article>
+          <article class="feat"><h3>Repeat</h3><p>Every month, in Munich.</p></article>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band soft" style="border-bottom:0">
+  <div class="wrap hstack between">
+    <img src="assets/logo-hell.png" alt="AI Impact Network" style="height:30px">
+    <p class="small mute">Design system reference · every component above comes from <code class="mono">starter.css</code></p>
+  </div>
+</footer>
+
+</body>
+</html>

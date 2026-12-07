@@ -1,0 +1,149 @@
+{
+  "candidates": [
+    {
+      "id": "cand_A",
+      "name": "WIKA Alexander Wiegand SE & Co. KG",
+      "type": "manufacturer",
+      "country": "DE",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://www.wika.com/"
+      },
+      "product": {
+        "name": "Pt100 temperature sensors / industrial temperature transmitters",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "Manufacturer of industrial temperature measurement products in Germany; likely source for Pt100 probes/transmitters, but exact G1/2, 100 mm, 4–20 mA, M12, IP67 configuration not yet verified."
+      },
+      "found_by": "OEM manufacturer China bulk price air freight Europe",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    },
+    {
+      "id": "cand_B",
+      "name": "JUMO GmbH & Co. KG",
+      "type": "manufacturer",
+      "country": "DE",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://www.jumo.net/"
+      },
+      "product": {
+        "name": "Industrial temperature sensors and transmitters",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "German manufacturer with Pt100 temperature products; exact configuration not yet verified."
+      },
+      "found_by": "manufacturer Poland Czech Republic Hersteller 500 Stück",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    },
+    {
+      "id": "cand_C",
+      "name": "Endress+Hauser Group",
+      "type": "manufacturer",
+      "country": "CH",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://www.endress.com/"
+      },
+      "product": {
+        "name": "Temperature measurement instruments",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "EU-based manufacturer with industrial temperature portfolio; exact configuration not yet verified."
+      },
+      "found_by": "OEM manufacturer China bulk price air freight Europe",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    },
+    {
+      "id": "cand_D",
+      "name": "ifm electronic gmbh",
+      "type": "manufacturer",
+      "country": "DE",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://www.ifm.com/"
+      },
+      "product": {
+        "name": "Temperature sensors and transmitters",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "German industrial sensor maker; exact Pt100 class A G1/2 100 mm 4–20 mA M12 IP67 variant not yet verified."
+      },
+      "found_by": "manufacturer Poland Czech Republic Hersteller 500 Stück",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    },
+    {
+      "id": "cand_E",
+      "name": "Baumer Group",
+      "type": "manufacturer",
+      "country": "CH",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://www.baumer.com/"
+      },
+      "product": {
+        "name": "Temperature sensors / process instrumentation",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "EU/CH industrial manufacturer; exact requested sensor not yet verified."
+      },
+      "found_by": "OEM manufacturer China bulk price air freight Europe",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    },
+    {
+      "id": "cand_F",
+      "name": "RS Components GmbH",
+      "type": "distributor",
+      "country": "DE",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "url": "https://de.rs-online.com/"
+      },
+      "product": {
+        "name": "Industrial Pt100 temperature sensors",
+        "part_no": null,
+        "spec_match": null,
+        "spec_notes": "Catalogue distributor in Germany/EU; can source industrial temperature sensors, but exact configuration not yet verified."
+      },
+      "found_by": "manufacturer Poland Czech Republic Hersteller 500 Stück",
+      "unit_price_hint": null,
+      "stock_hint": null,
+      "lead_time_hint": null,
+      "certificates": [],
+      "transport_mode": null,
+      "duty_rate": null
+    }
+  ],
+  "selection": null
+}

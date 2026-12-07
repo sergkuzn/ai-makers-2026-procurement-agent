@@ -1,0 +1,133 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "text",
+  "conversation_id": "text-4969161ff838",
+  "turns": [
+    {
+      "speaker": "buyer",
+      "text": "Hello, I am an AI assistant calling on behalf of Muster GmbH's purchasing team regarding an inquiry for 500 Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C. May I record this call for our documentation?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Yes, that’s fine for documentation. For 500 units, our offer is €41.90 per unit plus €150 freight, with delivery in 14 days, and our standard payment terms are 2% Skonto within 10 days, net 30."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you. We need delivery within 10 days to Stuttgart—could you check how many units you can deliver within that time, and whether faster transport would be possible?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "We can deliver 300 units from stock within 10 days to Stuttgart; faster transport is not something we can guarantee beyond that. The freight charge remains €150 per order, as that is our carrier cost."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, that helps. Could you also confirm whether the €150 freight can be waived or included for the 300-unit split delivery?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "I’m afraid not; €150 per order is our carrier cost and cannot be waived or included. For 300 units within 10 days, the unit price remains €41.90 with our standard payment terms."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Understood. Could you improve the unit price for the 300 units, or is €41.90 your best net price?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "For a 300-unit order, €41.90 per unit is our firm net price. If your planning moves toward 500 units, I can check whether we can sharpen the price."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you for your time and transparency. I need to check with my buyer on these terms, and our purchasing team will follow up if we can proceed. Have a great day!"
+    }
+  ],
+  "offer_checks": [
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 500,
+        "lead_time_days": 14,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Breaks a hard limit: 14 days is beyond the 10-day limit.",
+        "suggested_ask": "Ask for faster transport (e.g. air freight), or how many units they can deliver within 10 days.",
+        "landed_total": 21100.0,
+        "landed_per_unit": 42.2,
+        "hard_breaks": [
+          "14 days is beyond the 10-day limit"
+        ],
+        "soft_misses": []
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 300,
+        "lead_time_days": 10,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate. Try the next lever.",
+        "suggested_ask": "Ask how many units they can deliver within 10 days, and the price for that partial quantity.",
+        "landed_total": 12720.0,
+        "landed_per_unit": 42.4,
+        "hard_breaks": [],
+        "soft_misses": []
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 300,
+        "lead_time_days": 10,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate. Try the next lever.",
+        "suggested_ask": "Ask whether they can include shipping free of charge.",
+        "landed_total": 12720.0,
+        "landed_per_unit": 42.4,
+        "hard_breaks": [],
+        "soft_misses": []
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 300,
+        "lead_time_days": 10,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": true
+      },
+      "result": {
+        "decision": "escalate",
+        "partial": true,
+        "reason": "The offer needs a commitment beyond this order (framework contract or volume), which is outside your authority. Say you need to check with your buyer.",
+        "suggested_ask": "",
+        "landed_total": 12720.0,
+        "landed_per_unit": 42.4,
+        "hard_breaks": [],
+        "soft_misses": []
+      }
+    }
+  ],
+  "ref": "data/cache/calls/run2_a/transcript.json"
+}

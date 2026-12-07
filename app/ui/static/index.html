@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Procurement Agent · Live</title>
+  <link rel="icon" href="/skill-ui/assets/icon.png">
+  <link rel="stylesheet" href="/skill-ui/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/skill-ui/references/tokens.css">
+  <link rel="stylesheet" href="/skill-ui/references/starter.css">
+  <link rel="stylesheet" href="/skill-ui/references/overrides.css">
+  <link rel="stylesheet" href="/ui.css">
+  <script src="/skill-ui/references/lang.js" defer></script>
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hdr">
+    <a class="logo" href="/"><img src="/skill-ui/assets/logo-hell.png" alt="AI Impact Network"></a>
+    <nav class="nav">
+      <span class="pill p-grey dot" id="conn"><span data-de="Verbinde…" data-en="Connecting…">Verbinde…</span></span>
+      <label class="sr" for="run-select" data-de="Lauf" data-en="Run">Lauf</label>
+      <select class="inp run-select" id="run-select">
+        <option value="" data-de="Neuesten Lauf verfolgen" data-en="Follow newest run">Neuesten Lauf verfolgen</option>
+      </select>
+      <span class="lang"><a class="on" href="#" data-lang="de">DE</a><a href="#" data-lang="en">EN</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Workflow graph -->
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <p class="eyebrow" data-de="Workflow · LangGraph" data-en="Workflow · LangGraph">Workflow · LangGraph</p>
+          <h2><span data-de="Wo der Agent gerade" data-en="Where the agent is">Wo der Agent gerade</span> <em class="grad" data-de="arbeitet" data-en="right now">arbeitet</em></h2>
+        </div>
+        <div class="hstack">
+          <span class="tok mono small" id="run-name">–</span>
+        </div>
+      </div>
+
+      <div class="flow" id="flow"><!-- filled by ui.js --></div>
+
+      <div class="kpis kpis-3">
+        <div class="kpi"><span data-de="Anrufe" data-en="Calls">Anrufe</span><b class="num grad" id="k-calls">–</b><small id="k-calls-sub"></small></div>
+        <div class="kpi"><span data-de="Angebote im Mandat" data-en="Offers within mandate">Angebote im Mandat</span><b class="num grad" id="k-within">–</b><small id="k-within-sub"></small></div>
+        <div class="kpi"><span data-de="Bester Landed-Total" data-en="Best landed total">Bester Landed-Total</span><b class="num grad" id="k-best">–</b><small id="k-best-sub"></small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Calls -->
+  <section class="band soft tight">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <p class="eyebrow" data-de="Lieferantengespräche" data-en="Supplier calls">Lieferantengespräche</p>
+          <h2 data-de="Verhandlung im Wortlaut" data-en="The negotiation, word for word">Verhandlung im Wortlaut</h2>
+        </div>
+      </div>
+
+      <div class="calls">
+        <aside class="stack" id="call-list">
+          <div class="empty small"><p data-de="Noch keine Anrufe in diesem Lauf." data-en="No calls in this run yet.">Noch keine Anrufe in diesem Lauf.</p></div>
+        </aside>
+
+        <article class="panel convo">
+          <div class="panel-h">
+            <div class="hstack">
+              <span class="av" id="convo-av">–</span>
+              <div>
+                <h3 id="convo-title">–</h3>
+                <p class="small mute" id="convo-sub"></p>
+              </div>
+            </div>
+            <div class="hstack" id="convo-pills"></div>
+          </div>
+          <div class="speakers">
+            <div class="spk" id="spk-supplier"><span class="eq"><i></i><i></i><i></i></span><span data-de="Lieferant" data-en="Supplier">Lieferant</span></div>
+            <div class="spk" id="spk-buyer"><span class="eq"><i></i><i></i><i></i></span><span data-de="Käufer-Agent" data-en="Buyer agent">Käufer-Agent</span></div>
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+          <label class="check small"><input type="checkbox" id="show-thinking" checked> <span data-de="Überlegungen des Käufer-Agenten zeigen" data-en="Show the buyer agent's reasoning">Überlegungen des Käufer-Agenten zeigen</span></label>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Result + activity -->
+  <section class="band tight">
+    <div class="wrap grid2 result">
+      <div class="panel">
+        <div class="panel-h"><h3 data-de="Kaufpläne" data-en="Purchase plans">Kaufpläne</h3><span class="pill p-grey" id="plan-state"><span data-de="ausstehend" data-en="pending">ausstehend</span></span></div>
+        <div id="plans"><p class="small mute" data-de="Erscheinen, sobald der Plan-Schritt fertig ist." data-en="Appear once the plan step is done.">Erscheinen, sobald der Plan-Schritt fertig ist.</p></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h3 data-de="Agenten-Aktivität" data-en="Agent activity">Agenten-Aktivität</h3></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

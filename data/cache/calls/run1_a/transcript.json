@@ -1,0 +1,170 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "text",
+  "conversation_id": "text-f491dfb95244",
+  "turns": [
+    {
+      "speaker": "buyer",
+      "text": "Hello, I am an AI assistant calling on behalf of Muster GmbH's purchasing team regarding an inquiry for 500 Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C. May I record this call for our documentation?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Yes, that's fine for documentation. For 500 pieces, our price is €41.90 per unit plus €150 freight, with delivery in 14 days; standard terms are 2% Skonto within 10 days, net 30."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, that is helpful. Could you improve the unit price to €40.00 net for 500 pieces, and please let me know how many units you currently have in stock?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "For 500 pieces, the best we can do without a framework agreement is €40.80 per unit net; we currently have 300 units in buffer stock, so 300 can ship within 10 days and the remaining quantity within 14 days."
+    },
+    {
+      "speaker": "buyer",
+      "text": "That split delivery works in principle, thank you. Could you include freight free of charge on the 500-piece order, and confirm whether the same €40.80 net applies to the full quantity with 300 units in 10 days and the balance by day 14?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "I’m sorry, but we cannot include freight free of charge; €150 per order is our carrier cost. Yes, the €40.80 net applies to the full 500 pieces, with 300 units available within 10 days and the balance by day 14."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Understood. What is your best net unit price for a partial quantity of 300 units with delivery within 10 days, and can you confirm the balance of 200 units by day 14 at the same terms?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "For 300 units with delivery within 10 days, our net price is €41.90 per unit plus €150 freight, and yes, the remaining 200 units can be supplied by day 14 on the same terms."
+    },
+    {
+      "speaker": "buyer",
+      "text": "We may have recurring demand, but only as a non-binding discussion point at this stage. If you can improve the price based on possible future volume, what would you offer for this order without any framework commitment?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Without a framework commitment, the best I can offer for this order is €40.80 per unit net, with €150 freight and the same delivery split if you wish. If you later move to a signed framework contract for 2,000 units per year, we can discuss €39.50 per unit."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you for the details. Could you please send a written quote with the confirmed unit price, delivery dates, and terms to our purchasing team? I cannot place a binding order myself—my buyer will review all quotes and issue any official purchase order in writing. Have a great day!"
+    }
+  ],
+  "offer_checks": [
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 500,
+        "lead_time_days": 14,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €42.20). Try the next lever.",
+        "suggested_ask": "Ask for a better unit price (our target is €40.00).",
+        "landed_total": 21100.0,
+        "landed_per_unit": 42.2,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €42.20)"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 40.8,
+        "qty": 300,
+        "lead_time_days": 10,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €41.30). Try the next lever.",
+        "suggested_ask": "Ask whether they can include shipping free of charge.",
+        "landed_total": 12390.0,
+        "landed_per_unit": 41.3,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €41.30)"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 40.8,
+        "qty": 500,
+        "lead_time_days": 14,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €41.10). Try the next lever.",
+        "suggested_ask": "Ask how many units they can deliver within 14 days, and the price for that partial quantity.",
+        "landed_total": 20550.0,
+        "landed_per_unit": 41.1,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €41.10)"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 41.9,
+        "qty": 300,
+        "lead_time_days": 10,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": true,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €42.40). Try the next lever.",
+        "suggested_ask": "Mention possible future volume, without any commitment, and ask whether that improves the price.",
+        "landed_total": 12720.0,
+        "landed_per_unit": 42.4,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €42.40)"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 40.8,
+        "qty": 500,
+        "lead_time_days": 14,
+        "shipping_cost": 150.0,
+        "payment_terms": "2% Skonto within 10 days, net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "accept",
+        "partial": false,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €41.10). All levers used: note it as final.",
+        "suggested_ask": "",
+        "landed_total": 20550.0,
+        "landed_per_unit": 41.1,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €41.10)"
+        ]
+      }
+    }
+  ],
+  "ref": "data/cache/calls/run1_a/transcript.json"
+}

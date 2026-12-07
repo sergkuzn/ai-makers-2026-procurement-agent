@@ -1,0 +1,86 @@
+{
+  "company_name": "Muster GmbH",
+  "defaults": {
+    "mandatory_certificates": {
+      "field": "must_have_certificates",
+      "value": [
+        "ISO 9001 supplier"
+      ],
+      "strength": "hard",
+      "note": "Company-wide baseline quality management requirement for all suppliers (product-specific certificates live in data/categories/*.json)."
+    },
+    "no_prepayment": {
+      "field": "prepayment_allowed",
+      "value": false,
+      "strength": "hard",
+      "note": "Standard B2B policy: never pay upfront for unverified or new suppliers."
+    },
+    "min_payment_terms": {
+      "field": "min_payment_terms",
+      "value": {
+        "net_days": 30,
+        "text": "net 30"
+      },
+      "strength": "hard",
+      "note": "Minimum acceptable commercial payment term is 30 days net."
+    },
+    "preferred_payment_terms": {
+      "field": "preferred_payment_terms",
+      "value": {
+        "net_days": 30,
+        "discount_pct": 2,
+        "discount_days": 10,
+        "text": "2% 10 days, net 30"
+      },
+      "strength": "soft",
+      "note": "2% Skonto for paying 20 days early equals ~37% annualized return; always ask when cash is available."
+    },
+    "default_ship_to": {
+      "field": "ship_to",
+      "value": "DAP Stuttgart",
+      "strength": "hard",
+      "note": "Default plant delivery address and Incoterm (supplier bears transit risk to site)."
+    },
+    "default_allow_split": {
+      "field": "allow_split",
+      "value": true,
+      "strength": "hard",
+      "note": "Dual sourcing / split delivery allowed by default to protect delivery dates."
+    },
+    "default_max_suppliers": {
+      "field": "max_suppliers",
+      "value": 2,
+      "strength": "hard",
+      "note": "Cap split orders at 2 suppliers to limit PO administration and incoming inspection overhead."
+    },
+    "default_min_split_qty": {
+      "field": "min_split_qty",
+      "value": 100,
+      "strength": "hard",
+      "note": "Avoid small-order surcharges (Mindermengenzuschlag) and keep freight per unit economical."
+    },
+    "no_sanctioned_countries": {
+      "field": "excluded_regions",
+      "value": [
+        "sanctioned"
+      ],
+      "strength": "hard",
+      "note": "Never buy from countries under broad EU sanctions (group 'sanctioned' in data/regions.json). The supplier itself still needs a sanctions screening before ordering."
+    }
+  },
+  "levers_in_order": [
+    "price",
+    "free_freight",
+    "skonto",
+    "split_delivery"
+  ],
+  "legal_and_authority": {
+    "authority": "NON-BINDING. Collect written quote. Human approves the order.",
+    "disclosure": "Say you are an AI first (EU AI Act Art. 50); ask to record (§201 StGB); if no, do not record.",
+    "allowed_incoterms": [
+      "DAP",
+      "DDP",
+      "FCA (if freight <= €150)"
+    ]
+  }
+}

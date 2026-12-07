@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "LegalAndAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "title": "Authority",
+          "type": "string"
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "type": "string"
+        },
+        "allowed_incoterms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Incoterms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "authority",
+        "disclosure",
+        "allowed_incoterms"
+      ],
+      "title": "LegalAndAuthority",
+      "type": "object"
+    },
+    "Lever": {
+      "description": "Negotiation levers the buyer agent may pull, in the order the mandate lists them.",
+      "enum": [
+        "split_delivery",
+        "free_freight",
+        "skonto",
+        "payment_terms",
+        "framework_volume",
+        "price"
+      ],
+      "title": "Lever",
+      "type": "string"
+    },
+    "PolicyDefault": {
+      "additionalProperties": false,
+      "description": "One company default merged into every mandate, unless the request states the field.",
+      "properties": {
+        "field": {
+          "description": "Mandate field it fills",
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "strength": {
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Strength",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "strength"
+      ],
+      "title": "PolicyDefault",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "company_name": {
+      "title": "Company Name",
+      "type": "string"
+    },
+    "defaults": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PolicyDefault"
+      },
+      "description": "Key = policy name, cited in provenance as 'company_policy.json: <key>'",
+      "title": "Defaults",
+      "type": "object"
+    },
+    "levers_in_order": {
+      "description": "Used when no sourcing rule sets levers_in_order",
+      "items": {
+        "$ref": "#/$defs/Lever"
+      },
+      "minItems": 1,
+      "title": "Levers In Order",
+      "type": "array"
+    },
+    "legal_and_authority": {
+      "$ref": "#/$defs/LegalAndAuthority"
+    }
+  },
+  "required": [
+    "company_name",
+    "defaults",
+    "levers_in_order",
+    "legal_and_authority"
+  ],
+  "title": "CompanyPolicy",
+  "type": "object"
+}

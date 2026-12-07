@@ -1,0 +1,47 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "text",
+  "conversation_id": "text-4969161ff838",
+  "transcript_ref": "data/cache/calls/run2_a/transcript.json",
+  "recording_consent": true,
+  "stock_now": 300,
+  "max_qty_in_time": 300,
+  "unit_price_first": 41.9,
+  "unit_price_final": 41.9,
+  "price_tiers": [
+    {
+      "min_qty": 300,
+      "unit_price": 41.9,
+      "confirmed": true
+    },
+    {
+      "min_qty": 500,
+      "unit_price": 41.9,
+      "confirmed": false
+    }
+  ],
+  "shipping_cost": 150.0,
+  "incoterm": null,
+  "transport_mode": "road",
+  "lead_time_days": 14,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": 2.0,
+    "discount_days": 10,
+    "text": "2% Skonto within 10 days, net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [],
+  "alternatives_offered": [
+    "300 units from stock within 10 days; 500 units in 14 days"
+  ],
+  "mandate_status": "partial",
+  "escalation_reason": null,
+  "open_questions": [
+    "Can the supplier improve the unit price for a 500-unit order?",
+    "Can the supplier confirm a firm price for 500 units if planning moves toward that volume?",
+    "Can the supplier offer faster transport or another route to deliver 500 units within 10 days?"
+  ],
+  "summary": "The supplier consented to recording and quoted €41.90 per unit plus €150 freight with 2% Skonto within 10 days, net 30. They can deliver only 300 units from stock within 10 days; the full 500-unit quantity is quoted for 14 days, so the order does not meet the mandate lead time."
+}

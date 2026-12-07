@@ -1,0 +1,54 @@
+/* ============================================================
+   skill-ui - overrides
+   ============================================================
+   THE ONE FILE HERE THAT IS NOT A COPY.
+
+   tokens.css and starter.css are taken verbatim from production,
+   so they cannot carry anything production does not have. These
+   four rules are things every page built on the system needs and
+   the production stylesheet does not provide yet. They are ours,
+   and verify.py does not check them.
+
+   Load LAST, after starter.css:
+
+     <link rel="stylesheet" href="references/tokens.css">
+     <link rel="stylesheet" href="references/starter.css">
+     <link rel="stylesheet" href="references/overrides.css">
+     <link rel="stylesheet" href="your-own.css">
+
+   When one of these lands in the live app's globals.css, delete it
+   here and let the verbatim copy take over.
+   ============================================================ */
+
+
+/* 1. A HERO WITH NO PHOTO
+   .hero .wrap is a two-column grid sized for a photo. Drop .photo
+   and the second column stays: 620px of nothing at 1280px, under a
+   forced 560px of height. */
+
+.hero.solo .wrap { grid-template-columns: minmax(0, 760px); min-height: 0; }
+
+
+/* 2. JUMP LINKS UNDER THE STICKY HEADER
+   header.top is sticky and 72px tall. Without this, every in-page
+   link lands with its heading hidden underneath it. */
+
+[id] { scroll-margin-top: 88px; }
+
+
+/* 3. HAND-WRITTEN PROSE
+   .prose is white-space: pre-line, because in the live app it is fed
+   from a database text field where the author's line breaks matter.
+   In hand-written HTML that turns every source newline AND every
+   indent into a visible break - so a normally formatted <p> renders
+   ragged. Add .html when your prose is markup rather than a text
+   field. */
+
+.prose.html { white-space: normal; }
+
+
+/* 4. EMPTY STATES
+   .empty styles the box but nothing inside it, so its action button
+   sits flush against the text. */
+
+.empty > .btn { margin-top: 14px; }

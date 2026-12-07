@@ -1,0 +1,49 @@
+{
+  "candidate_id": "cand_B",
+  "persona_id": "supplier_b",
+  "mode": "text",
+  "conversation_id": "text-318ac9cd0a5a",
+  "transcript_ref": "data/cache/calls/run2_b/transcript.json",
+  "recording_consent": true,
+  "stock_now": null,
+  "max_qty_in_time": 500,
+  "unit_price_first": 44.0,
+  "unit_price_final": 43.2,
+  "price_tiers": [
+    {
+      "min_qty": 1,
+      "unit_price": 44.0,
+      "confirmed": true
+    },
+    {
+      "min_qty": 200,
+      "unit_price": 43.2,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 0.0,
+  "incoterm": null,
+  "transport_mode": "road",
+  "lead_time_days": 5,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": null,
+    "discount_days": null,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "Reduced unit price from €44.00 to €43.20 for orders of 200 units or more",
+    "Waived freight to Stuttgart for the 200+ unit offer"
+  ],
+  "alternatives_offered": [
+    "500 units from stock in about 5 days at €44.00 per unit plus €120 freight",
+    "200+ units at €43.20 per unit with free shipping to Stuttgart"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "The 200+ pricing was stated as applicable for orders of 200 units or more, but the exact applicability to a 500-unit order was not separately reconfirmed in the call"
+  ],
+  "summary": "Supplier confirmed stock in Linz and can deliver up to 500 units within about 5 days. Best discussed offer was €43.20 per unit for orders of 200+ units with free shipping to Stuttgart on net 30 terms."
+}

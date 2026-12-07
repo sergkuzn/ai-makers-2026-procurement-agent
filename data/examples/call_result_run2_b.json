@@ -1,0 +1,45 @@
+{
+  "candidate_id": "cand_B",
+  "persona_id": "supplier_b",
+  "mode": "text",
+  "conversation_id": "conv_run2_b",
+  "transcript_ref": "runs/transcripts/conv_run2_b.json",
+  "recording_consent": true,
+  "stock_now": 500,
+  "max_qty_in_time": 500,
+  "unit_price_first": 44.0,
+  "unit_price_final": 43.2,
+  "price_tiers": [
+    {
+      "min_qty": 200,
+      "unit_price": 43.2,
+      "confirmed": true
+    },
+    {
+      "min_qty": 500,
+      "unit_price": 43.2,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 0.0,
+  "incoterm": "DAP",
+  "transport_mode": "road",
+  "lead_time_days": 5,
+  "payment_terms": {
+    "net_days": 30,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "unit price €44.00 → €43.20",
+    "free shipping (DAP Stuttgart)"
+  ],
+  "alternatives_offered": [],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "Stock is not reserved without a written PO",
+    "EN 10204 2.2 certificate not offered"
+  ],
+  "summary": "Messtechnik Vertrieb: all 500 from stock in 5 days, €43.20 with free shipping, net 30 (€21,600)."
+}

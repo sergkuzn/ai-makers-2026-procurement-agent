@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "description": "A test on one mandate value. All given operators must hold. `is_null` treats an empty\nlist as null, so `{\"allowed_regions\": {\"is_null\": true}}` means \"no region limit stated\".",
+      "properties": {
+        "gte": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gte"
+        },
+        "gt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gt"
+        },
+        "lte": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lte"
+        },
+        "lt": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lt"
+        },
+        "is_null": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Null"
+        }
+      },
+      "title": "Condition",
+      "type": "object"
+    },
+    "ConflictTemplate": {
+      "additionalProperties": false,
+      "description": "Becomes a mandate Conflict: a Telegram question with one button per resolution.",
+      "properties": {
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "resolutions": {
+          "items": {
+            "$ref": "#/$defs/Resolution"
+          },
+          "minItems": 2,
+          "title": "Resolutions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fields",
+        "explanation",
+        "resolutions"
+      ],
+      "title": "ConflictTemplate",
+      "type": "object"
+    },
+    "FactStatus": {
+      "enum": [
+        "verified",
+        "assumed"
+      ],
+      "title": "FactStatus",
+      "type": "string"
+    },
+    "Fact_float_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/FactStatus"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL, \"call:<conversation_id>\" or null",
+          "title": "Source"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "title": "Fact[float]",
+      "type": "object"
+    },
+    "ImportData": {
+      "additionalProperties": false,
+      "properties": {
+        "hs_code_hint": {
+          "title": "Hs Code Hint",
+          "type": "string"
+        },
+        "hs_code_note": {
+          "default": "",
+          "title": "Hs Code Note",
+          "type": "string"
+        },
+        "duty_rate": {
+          "$ref": "#/$defs/Fact_float_",
+          "description": "EU import duty in % for non-EU suppliers"
+        },
+        "extra_documents_non_eu": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Documents Non Eu",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hs_code_hint",
+        "duty_rate"
+      ],
+      "title": "ImportData",
+      "type": "object"
+    },
+    "Lever": {
+      "description": "Negotiation levers the buyer agent may pull, in the order the mandate lists them.",
+      "enum": [
+        "split_delivery",
+        "free_freight",
+        "skonto",
+        "payment_terms",
+        "framework_volume",
+        "price"
+      ],
+      "title": "Lever",
+      "type": "string"
+    },
+    "PolicyDefault": {
+      "additionalProperties": false,
+      "description": "One company default merged into every mandate, unless the request states the field.",
+      "properties": {
+        "field": {
+          "description": "Mandate field it fills",
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "strength": {
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Strength",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "strength"
+      ],
+      "title": "PolicyDefault",
+      "type": "object"
+    },
+    "ResearchCheck": {
+      "additionalProperties": false,
+      "description": "A fact research must collect per candidate; `verified` only with a source.",
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "description"
+      ],
+      "title": "ResearchCheck",
+      "type": "object"
+    },
+    "Resolution": {
+      "additionalProperties": false,
+      "description": "One answer button of a conflict question and what choosing it changes in the mandate.",
+      "properties": {
+        "label": {
+          "description": "Button label, e.g. 'EU only'",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "set": {
+          "additionalProperties": true,
+          "description": "Mandate fields to set when chosen, e.g. {\"allowed_regions\": [\"EU\"]}; {} = keep the mandate as it is",
+          "title": "Set",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Resolution",
+      "type": "object"
+    },
+    "RuleOutcome": {
+      "additionalProperties": false,
+      "description": "What a rule adds. Precedence when merging: stated > default > inferred (a rule never\noverwrites a value the request or a default set); the first rule in file order that sets\n`levers_in_order` wins, else company policy's.",
+      "properties": {
+        "search_queries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Search Queries",
+          "type": "array"
+        },
+        "inferred_soft": {
+          "additionalProperties": true,
+          "description": "Soft mandate field → value, provenance 'inferred'",
+          "title": "Inferred Soft",
+          "type": "object"
+        },
+        "levers_in_order": {
+          "items": {
+            "$ref": "#/$defs/Lever"
+          },
+          "title": "Levers In Order",
+          "type": "array"
+        },
+        "conflict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConflictTemplate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "RuleOutcome",
+      "type": "object"
+    },
+    "SourcingRule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Ends up as provenance evidence",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "when": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Condition"
+              },
+              {
+                "items": {
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Condition"
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "description": "All entries must hold; key 'any' holds a list of which one must hold",
+          "title": "When",
+          "type": "object"
+        },
+        "then": {
+          "$ref": "#/$defs/RuleOutcome"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "when",
+        "then",
+        "reason"
+      ],
+      "title": "SourcingRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything category-specific (architecture.md → Categories); code never branches on `id`.",
+  "properties": {
+    "id": {
+      "description": "Equals the file name without .json",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "examples": {
+      "description": "Sample request phrases for intake",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Examples",
+      "type": "array"
+    },
+    "keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "defaults": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PolicyDefault"
+      },
+      "description": "Merged after company policy; cited as 'categories/<id>.json: <key>'",
+      "title": "Defaults",
+      "type": "object"
+    },
+    "research_checks": {
+      "items": {
+        "$ref": "#/$defs/ResearchCheck"
+      },
+      "title": "Research Checks",
+      "type": "array"
+    },
+    "call_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Call Questions",
+      "type": "array"
+    },
+    "import_data": {
+      "$ref": "#/$defs/ImportData"
+    },
+    "sourcing_rules": {
+      "items": {
+        "$ref": "#/$defs/SourcingRule"
+      },
+      "title": "Sourcing Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "examples",
+    "import_data"
+  ],
+  "title": "CategoryProfile",
+  "type": "object"
+}

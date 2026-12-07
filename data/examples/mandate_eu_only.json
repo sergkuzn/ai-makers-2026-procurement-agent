@@ -1,0 +1,134 @@
+{
+  "request_text": "We need 500 Pt100 screw-in probes (class A IEC 60751, G1/2, 100 mm, Ø6 mm, 4-20 mA, M12, IP67, -50 to +150 °C) delivered DAP Stuttgart within 14 days. EU suppliers only — no Asian or non-EU vendors. Keep it as cheap as possible, max €45/unit net and €22,500 total incl. shipping.",
+  "ship_to": "DAP Stuttgart",
+  "item_spec": "Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C",
+  "must_have_certificates": [
+    "CE",
+    "RoHS/REACH declaration",
+    "ISO 9001 supplier"
+  ],
+  "nice_to_have_certificates": [
+    "EN 10204 2.2 cert"
+  ],
+  "qty": 500,
+  "min_split_qty": 100,
+  "min_payment_terms": {
+    "net_days": 30,
+    "text": "net 30"
+  },
+  "prepayment_allowed": false,
+  "preferred_payment_terms": {
+    "net_days": 30,
+    "discount_pct": 2,
+    "discount_days": 10,
+    "text": "2% 10 days, net 30"
+  },
+  "excluded_regions": [
+    "sanctioned"
+  ],
+  "allow_split": true,
+  "max_suppliers": 2,
+  "max_unit_net": 45.0,
+  "max_total_incl_shipping": 22500.0,
+  "max_lead_time_days": 14,
+  "allowed_regions": [
+    "EU"
+  ],
+  "preferred_supplier_types": [
+    "manufacturer"
+  ],
+  "priorities": {
+    "landed_cost": 3,
+    "evidence": {
+      "landed_cost": "Keep it as cheap as possible"
+    }
+  },
+  "search_queries": [
+    "OEM manufacturer China bulk price air freight Europe",
+    "manufacturer Poland Czech Republic Hersteller 500 Stück"
+  ],
+  "rules_applied": [
+    "rule_cost_low_cost_search",
+    "rule_cost_manufacturer"
+  ],
+  "conflicts": [],
+  "levers_in_order": [
+    "price",
+    "free_freight",
+    "skonto",
+    "split_delivery",
+    "framework_volume"
+  ],
+  "open_questions": [],
+  "confirmed_by_buyer": false,
+  "provenance": {
+    "ship_to": {
+      "origin": "stated",
+      "evidence": "delivered DAP Stuttgart"
+    },
+    "allow_split": {
+      "origin": "default",
+      "evidence": "company_policy.json: default_allow_split"
+    },
+    "max_suppliers": {
+      "origin": "default",
+      "evidence": "company_policy.json: default_max_suppliers"
+    },
+    "min_split_qty": {
+      "origin": "default",
+      "evidence": "company_policy.json: default_min_split_qty"
+    },
+    "must_have_certificates": {
+      "origin": "default",
+      "evidence": "company_policy.json: mandatory_certificates + categories/industrial_sensors.json: must_have_certificates"
+    },
+    "nice_to_have_certificates": {
+      "origin": "default",
+      "evidence": "categories/industrial_sensors.json: nice_to_have_certificates"
+    },
+    "min_payment_terms": {
+      "origin": "default",
+      "evidence": "company_policy.json: min_payment_terms"
+    },
+    "prepayment_allowed": {
+      "origin": "default",
+      "evidence": "company_policy.json: no_prepayment"
+    },
+    "preferred_payment_terms": {
+      "origin": "default",
+      "evidence": "company_policy.json: preferred_payment_terms"
+    },
+    "excluded_regions": {
+      "origin": "default",
+      "evidence": "company_policy.json: no_sanctioned_countries"
+    },
+    "item_spec": {
+      "origin": "stated",
+      "evidence": "Pt100 screw-in probes (class A IEC 60751, G1/2, 100 mm, Ø6 mm, 4-20 mA, M12, IP67, -50 to +150 °C)"
+    },
+    "qty": {
+      "origin": "stated",
+      "evidence": "500 Pt100 screw-in probes"
+    },
+    "max_unit_net": {
+      "origin": "stated",
+      "evidence": "max €45/unit net"
+    },
+    "max_total_incl_shipping": {
+      "origin": "stated",
+      "evidence": "€22,500 total incl. shipping"
+    },
+    "max_lead_time_days": {
+      "origin": "stated",
+      "evidence": "within 14 days"
+    },
+    "allowed_regions": {
+      "origin": "stated",
+      "evidence": "EU suppliers only — no Asian or non-EU vendors"
+    },
+    "preferred_supplier_types": {
+      "origin": "inferred",
+      "evidence": "rule_cost_manufacturer"
+    }
+  }
+}

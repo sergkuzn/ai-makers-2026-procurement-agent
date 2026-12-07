@@ -1,0 +1,47 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "text",
+  "conversation_id": "conv_run2_a",
+  "transcript_ref": "runs/transcripts/conv_run2_a.json",
+  "recording_consent": true,
+  "stock_now": 300,
+  "max_qty_in_time": 300,
+  "unit_price_first": 41.9,
+  "unit_price_final": 40.8,
+  "price_tiers": [
+    {
+      "min_qty": 300,
+      "unit_price": 41.9,
+      "confirmed": true
+    },
+    {
+      "min_qty": 500,
+      "unit_price": 40.8,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 150.0,
+  "incoterm": "DAP",
+  "transport_mode": "road",
+  "lead_time_days": 14,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": 2,
+    "discount_days": 10,
+    "text": "2% 10 days, net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "€40.80 at 500 pcs (but 14 days)"
+  ],
+  "alternatives_offered": [
+    "300 units within 10 days at €41.90 + €150 shipping"
+  ],
+  "mandate_status": "partial",
+  "escalation_reason": null,
+  "open_questions": [
+    "EN 10204 2.2 certificate available on request"
+  ],
+  "summary": "Thermo-Sensorik can deliver only 300 within 10 days (€41.90, +€150 shipping, 2% Skonto); all 500 would take 14 days."
+}

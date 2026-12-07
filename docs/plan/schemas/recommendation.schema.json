@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "Criterion": {
+      "description": "Scoring criteria (primer weights 35/25/15/15/10). Each has one matching priority.",
+      "enum": [
+        "landed_cost",
+        "delivery_certainty",
+        "technical_fit",
+        "supplier_reliability",
+        "commercial_terms"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "Deviation": {
+      "additionalProperties": false,
+      "description": "A soft field the plan misses; origin tells \"your stated wish\" from \"our assumption\".",
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "origin",
+        "detail"
+      ],
+      "title": "Deviation",
+      "type": "object"
+    },
+    "NeedsDecision": {
+      "additionalProperties": false,
+      "description": "An offer or plan that breaks a hard limit: listed for the human, never recommended.",
+      "properties": {
+        "candidate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Candidate Ids",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "landed_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Landed Total"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_ids",
+        "description",
+        "reason"
+      ],
+      "title": "NeedsDecision",
+      "type": "object"
+    },
+    "Origin": {
+      "description": "Where a mandate value came from.",
+      "enum": [
+        "stated",
+        "default",
+        "inferred"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/PlanLine"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "landed_total": {
+          "description": "Goods + shipping + duties; Skonto not deducted",
+          "exclusiveMinimum": 0,
+          "title": "Landed Total",
+          "type": "number"
+        },
+        "lead_time_days": {
+          "description": "Slowest line",
+          "minimum": 0,
+          "title": "Lead Time Days",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "total_score": {
+          "title": "Total Score",
+          "type": "number"
+        },
+        "split_explanation": {
+          "default": "",
+          "description": "2-line plans only: who cannot deliver how much in time",
+          "title": "Split Explanation",
+          "type": "string"
+        },
+        "deviations": {
+          "items": {
+            "$ref": "#/$defs/Deviation"
+          },
+          "title": "Deviations",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "lines",
+        "landed_total",
+        "lead_time_days",
+        "scores",
+        "total_score"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "PlanLine": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "qty": {
+          "exclusiveMinimum": 0,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "unit_price": {
+          "exclusiveMinimum": 0,
+          "title": "Unit Price",
+          "type": "number"
+        },
+        "shipping": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Shipping",
+          "type": "number"
+        },
+        "duties": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Duties",
+          "type": "number"
+        },
+        "price_confirmed": {
+          "title": "Price Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "qty",
+        "unit_price",
+        "price_confirmed"
+      ],
+      "title": "PlanLine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plans": {
+      "description": "Ranked, best first",
+      "items": {
+        "$ref": "#/$defs/Plan"
+      },
+      "title": "Plans",
+      "type": "array"
+    },
+    "weights_used": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Criterion"
+      },
+      "title": "Weights Used",
+      "type": "object"
+    },
+    "recommended_plan_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None = nothing fits",
+      "title": "Recommended Plan Index"
+    },
+    "reasoning": {
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "needs_decision": {
+      "items": {
+        "$ref": "#/$defs/NeedsDecision"
+      },
+      "title": "Needs Decision",
+      "type": "array"
+    },
+    "gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gaps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "weights_used",
+    "reasoning"
+  ],
+  "title": "Recommendation",
+  "type": "object"
+}

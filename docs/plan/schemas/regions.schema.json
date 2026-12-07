@@ -1,0 +1,32 @@
+{
+  "$defs": {
+    "RegionGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Countries",
+          "type": "array"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "title": "RegionGroup",
+      "type": "object"
+    }
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/RegionGroup"
+  },
+  "description": "data/regions.json: group name → its countries.",
+  "title": "RegionGroups",
+  "type": "object"
+}

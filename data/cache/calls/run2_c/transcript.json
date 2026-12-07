@@ -1,0 +1,126 @@
+{
+  "candidate_id": "cand_C",
+  "persona_id": "supplier_c",
+  "mode": "text",
+  "conversation_id": "text-36363386942a",
+  "turns": [
+    {
+      "speaker": "buyer",
+      "text": "Hello, I am an AI assistant calling on behalf of Muster GmbH's purchasing team regarding an inquiry for 500 Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C. May I record this call for our documentation?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Of course, no problem. For 500 units, we can deliver all of them from Hamburg in 3 days by express, with free shipping over €500 and payment terms net 30."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thanks, that sounds promising. Could you tell me your current stock level and the net unit price for 500 units, and if needed also for a partial quantity of 100 to 300 units?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "We currently have 1,200 units in stock in Hamburg, and for 500 units the net price is €49.00 per unit. For smaller quantities between 100 and 300 units, I’d need to check the exact quantity, but the 500-piece project price of €47.50 per unit is the best project rate we can offer."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, but €49.00 per unit is above our maximum. Could you please revise the offer to €48.00 per unit or better for the 500 pieces, while keeping delivery in 3 days and net 30?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "I can confirm 3-day express delivery for all 500 pieces and net 30 terms, but €48.00 is not possible. Our catalogue prices are fixed; the best project price I can offer for 500 units is €47.50 per unit."
+    },
+    {
+      "speaker": "buyer",
+      "text": "That price is within our limit, thank you. How many units can you deliver within 10 days to Stuttgart, and what would be the net unit price for that partial quantity?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Within 10 days, we can deliver 500 units to Stuttgart, with DAP Stuttgart and free express shipping over €500 included. The net unit price for that quantity is €47.50 per unit."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, that meets our delivery requirement. Could you also offer 2% 10 days, net 30, or is net 30 your best term?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Net 30 is our standard and best term, and we cannot offer 2% 10 days. If you’d like, I can confirm the 500-piece order at €47.50 per unit with 3-day express delivery."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you for the details. Could you please send a written quote with the confirmed unit price, delivery dates, and terms to our purchasing team? I cannot place a binding order myself—my buyer will review all quotes and issue any official purchase order in writing. Have a great day!"
+    }
+  ],
+  "offer_checks": [
+    {
+      "offer": {
+        "unit_price": 49.0,
+        "qty": 500,
+        "lead_time_days": 3,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Breaks a hard limit: €49.00/unit is above the €48.00 maximum.",
+        "suggested_ask": "Ask for a unit price of at most €48.00.",
+        "landed_total": 24500.0,
+        "landed_per_unit": 49.0,
+        "hard_breaks": [
+          "€49.00/unit is above the €48.00 maximum"
+        ],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 47.5,
+        "qty": 500,
+        "lead_time_days": 3,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask how many units they can deliver within 10 days, and the price for that partial quantity.",
+        "landed_total": 23750.0,
+        "landed_per_unit": 47.5,
+        "hard_breaks": [],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 47.5,
+        "qty": 500,
+        "lead_time_days": 10,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask for a better unit price.",
+        "landed_total": 23750.0,
+        "landed_per_unit": 47.5,
+        "hard_breaks": [],
+        "soft_misses": [
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    }
+  ],
+  "ref": "data/cache/calls/run2_c/transcript.json"
+}

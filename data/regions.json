@@ -1,0 +1,30 @@
+{
+  "EU": {
+    "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"],
+    "note": "The 27 EU member states. Also decides EU import duty: a supplier outside this group pays duty."
+  },
+  "EEA": {
+    "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO"],
+    "note": "EU plus Iceland, Liechtenstein, Norway."
+  },
+  "DACH": {
+    "countries": ["DE", "AT", "CH"],
+    "note": "Germany, Austria, Switzerland."
+  },
+  "Europe": {
+    "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "AL", "AD", "BA", "BY", "CH", "GB", "IS", "LI", "MC", "MD", "ME", "MK", "NO", "RS", "RU", "SM", "UA", "VA"],
+    "note": "Geographic Europe (UN M49), plus Cyprus. Turkey is in Asia, as in UN M49."
+  },
+  "Eastern Europe": {
+    "countries": ["BG", "BY", "CZ", "HU", "MD", "PL", "RO", "RU", "SK", "UA"],
+    "note": "UN M49 Eastern Europe."
+  },
+  "Asia": {
+    "countries": ["KZ", "KG", "TJ", "TM", "UZ", "CN", "HK", "MO", "JP", "KP", "KR", "MN", "TW", "BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "TL", "VN", "AF", "BD", "BT", "IN", "IR", "MV", "NP", "PK", "LK", "AM", "AZ", "BH", "GE", "IQ", "IL", "JO", "KW", "LB", "OM", "QA", "SA", "PS", "SY", "TR", "AE", "YE"],
+    "note": "UN M49 Asia without Cyprus (an EU member, listed under Europe)."
+  },
+  "sanctioned": {
+    "countries": ["RU", "BY", "IR", "KP"],
+    "note": "Demo approximation of countries under broad EU sanctions, as of 2026-12. Not a legal check: before ordering, check sanctionsmap.eu and screen the supplier company itself."
+  }
+}

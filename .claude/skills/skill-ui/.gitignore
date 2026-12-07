@@ -1,0 +1,20 @@
+# verify.py
+__pycache__/
+*.pyc
+
+# setup.md tells people to npm install the two fonts; if that is done
+# here while trying example.html, keep the result out of the repo
+node_modules/
+
+# editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# per-developer agent settings, never shared
+.claude/settings.local.json
+
+# operating systems
+.DS_Store
+Thumbs.db

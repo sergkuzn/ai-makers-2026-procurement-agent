@@ -1,0 +1,503 @@
+{
+  "$defs": {
+    "Conflict": {
+      "additionalProperties": false,
+      "description": "A clash between requirements, asked as a Telegram question with one button per option.",
+      "properties": {
+        "fields": {
+          "description": "Mandate field names involved",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "resolutions": {
+          "items": {
+            "$ref": "#/$defs/Resolution"
+          },
+          "minItems": 2,
+          "title": "Resolutions",
+          "type": "array"
+        },
+        "chosen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Label of the chosen resolution",
+          "title": "Chosen"
+        }
+      },
+      "required": [
+        "fields",
+        "explanation",
+        "resolutions"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "Criterion": {
+      "description": "Scoring criteria (primer weights 35/25/15/15/10). Each has one matching priority.",
+      "enum": [
+        "landed_cost",
+        "delivery_certainty",
+        "technical_fit",
+        "supplier_reliability",
+        "commercial_terms"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "Lever": {
+      "description": "Negotiation levers the buyer agent may pull, in the order the mandate lists them.",
+      "enum": [
+        "split_delivery",
+        "free_freight",
+        "skonto",
+        "payment_terms",
+        "framework_volume",
+        "price"
+      ],
+      "title": "Lever",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a mandate value came from.",
+      "enum": [
+        "stated",
+        "default",
+        "inferred"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "PaymentTerms": {
+      "additionalProperties": false,
+      "description": "Payment terms, e.g. \"2% 10 days, net 30\" = discount_pct 2, discount_days 10, net_days 30.",
+      "properties": {
+        "net_days": {
+          "description": "0 = payment due on delivery",
+          "minimum": 0,
+          "title": "Net Days",
+          "type": "integer"
+        },
+        "discount_pct": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Skonto in %",
+          "title": "Discount Pct"
+        },
+        "discount_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discount Days"
+        },
+        "text": {
+          "default": "",
+          "description": "The terms as the supplier or buyer said them",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "net_days"
+      ],
+      "title": "PaymentTerms",
+      "type": "object"
+    },
+    "Priorities": {
+      "additionalProperties": false,
+      "description": "How much the buyer cares about each criterion, 0–3 (default 1), read from the wording.",
+      "properties": {
+        "landed_cost": {
+          "default": 1,
+          "description": "\"as cheap as possible\" ⇒ 3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Landed Cost",
+          "type": "integer"
+        },
+        "delivery_certainty": {
+          "default": 1,
+          "description": "\"urgent\", \"fast\" ⇒ 3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Delivery Certainty",
+          "type": "integer"
+        },
+        "technical_fit": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Technical Fit",
+          "type": "integer"
+        },
+        "supplier_reliability": {
+          "default": 1,
+          "description": "\"critical part\" ⇒ 3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Supplier Reliability",
+          "type": "integer"
+        },
+        "commercial_terms": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Commercial Terms",
+          "type": "integer"
+        },
+        "evidence": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Quoted words for every non-default priority",
+          "propertyNames": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Evidence",
+          "type": "object"
+        }
+      },
+      "title": "Priorities",
+      "type": "object"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "evidence": {
+          "description": "Quoted words, policy name or rule id",
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "evidence"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "Resolution": {
+      "additionalProperties": false,
+      "description": "One answer button of a conflict question and what choosing it changes in the mandate.",
+      "properties": {
+        "label": {
+          "description": "Button label, e.g. 'EU only'",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "set": {
+          "additionalProperties": true,
+          "description": "Mandate fields to set when chosen, e.g. {\"allowed_regions\": [\"EU\"]}; {} = keep the mandate as it is",
+          "title": "Set",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "Resolution",
+      "type": "object"
+    },
+    "SupplierType": {
+      "enum": [
+        "manufacturer",
+        "distributor",
+        "catalogue"
+      ],
+      "title": "SupplierType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the buyer wants and the limits the agent must stay inside.\n\nHard fields: breaking one excludes a supplier or escalates. Soft fields: missing one costs\nscore and is listed as a deviation. `None` / empty = the buyer said nothing about it.",
+  "properties": {
+    "request_text": {
+      "description": "The buyer's original words",
+      "title": "Request Text",
+      "type": "string"
+    },
+    "ship_to": {
+      "title": "Ship To",
+      "type": "string"
+    },
+    "item_spec": {
+      "title": "Item Spec",
+      "type": "string"
+    },
+    "must_have_certificates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Must Have Certificates",
+      "type": "array"
+    },
+    "nice_to_have_certificates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Nice To Have Certificates",
+      "type": "array"
+    },
+    "qty": {
+      "exclusiveMinimum": 0,
+      "title": "Qty",
+      "type": "integer"
+    },
+    "min_split_qty": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Min Split Qty"
+    },
+    "max_unit_net": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Unit Net"
+    },
+    "max_total_incl_shipping": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Total Incl Shipping"
+    },
+    "target_unit_net": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Unit Net"
+    },
+    "max_lead_time_days": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Lead Time Days"
+    },
+    "preferred_lead_time_days": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preferred Lead Time Days"
+    },
+    "min_payment_terms": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PaymentTerms"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prepayment_allowed": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prepayment Allowed"
+    },
+    "preferred_payment_terms": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PaymentTerms"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "allowed_regions": {
+      "description": "Only these; [] = any",
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Regions",
+      "type": "array"
+    },
+    "excluded_regions": {
+      "description": "Never these",
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Regions",
+      "type": "array"
+    },
+    "preferred_regions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferred Regions",
+      "type": "array"
+    },
+    "excluded_supplier_types": {
+      "items": {
+        "$ref": "#/$defs/SupplierType"
+      },
+      "title": "Excluded Supplier Types",
+      "type": "array"
+    },
+    "preferred_supplier_types": {
+      "items": {
+        "$ref": "#/$defs/SupplierType"
+      },
+      "title": "Preferred Supplier Types",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ProvenanceEntry"
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "priorities": {
+      "$ref": "#/$defs/Priorities"
+    },
+    "search_queries": {
+      "description": "What research searches",
+      "items": {
+        "type": "string"
+      },
+      "title": "Search Queries",
+      "type": "array"
+    },
+    "rules_applied": {
+      "description": "Ids of the sourcing rules that fired, in file order",
+      "items": {
+        "type": "string"
+      },
+      "title": "Rules Applied",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/Conflict"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "levers_in_order": {
+      "items": {
+        "$ref": "#/$defs/Lever"
+      },
+      "title": "Levers In Order",
+      "type": "array"
+    },
+    "allow_split": {
+      "default": true,
+      "title": "Allow Split",
+      "type": "boolean"
+    },
+    "max_suppliers": {
+      "default": 2,
+      "maximum": 2,
+      "minimum": 1,
+      "title": "Max Suppliers",
+      "type": "integer"
+    },
+    "confirmed_by_buyer": {
+      "default": false,
+      "title": "Confirmed By Buyer",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request_text",
+    "ship_to",
+    "item_spec",
+    "qty"
+  ],
+  "title": "Mandate",
+  "type": "object"
+}

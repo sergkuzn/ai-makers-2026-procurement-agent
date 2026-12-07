@@ -1,0 +1,46 @@
+{
+  "candidate_id": "cand_C",
+  "persona_id": "supplier_c",
+  "mode": "text",
+  "conversation_id": "text-36363386942a",
+  "transcript_ref": "data/cache/calls/run2_c/transcript.json",
+  "recording_consent": true,
+  "stock_now": 1200,
+  "max_qty_in_time": 500,
+  "unit_price_first": 49.0,
+  "unit_price_final": 47.5,
+  "price_tiers": [
+    {
+      "min_qty": 500,
+      "unit_price": 47.5,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 0.0,
+  "incoterm": "DAP",
+  "transport_mode": "courier",
+  "lead_time_days": 3,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": null,
+    "discount_days": null,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "Reduced project price from €49.00 to €47.50 per unit",
+    "Confirmed 3-day express delivery",
+    "Confirmed net 30 payment terms",
+    "Free express shipping included over €500"
+  ],
+  "alternatives_offered": [
+    "500-piece project rate at €47.50 per unit",
+    "Smaller quantities between 100 and 300 units require checking the exact quantity"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "Exact pricing for quantities between 100 and 300 units was not provided"
+  ],
+  "summary": "Supplier confirmed 1,200 units in Hamburg stock and can deliver all 500 pieces within 3 days by express. Final confirmed offer is €47.50 per unit, DAP Stuttgart, free express shipping over €500 included, with net 30 terms."
+}

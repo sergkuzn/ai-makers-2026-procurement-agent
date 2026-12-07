@@ -1,0 +1,8 @@
+{
+  "voice_mode": "voice",
+  "demo_mode": true,
+  "confirm_before_calls": false,
+  "live_calls": [
+    "supplier_d"
+  ]
+}

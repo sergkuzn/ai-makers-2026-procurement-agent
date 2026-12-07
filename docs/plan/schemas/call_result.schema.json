@@ -1,0 +1,331 @@
+{
+  "$defs": {
+    "CallMode": {
+      "enum": [
+        "voice",
+        "text"
+      ],
+      "title": "CallMode",
+      "type": "string"
+    },
+    "MandateStatus": {
+      "enum": [
+        "within",
+        "partial",
+        "escalate"
+      ],
+      "title": "MandateStatus",
+      "type": "string"
+    },
+    "PaymentTerms": {
+      "additionalProperties": false,
+      "description": "Payment terms, e.g. \"2% 10 days, net 30\" = discount_pct 2, discount_days 10, net_days 30.",
+      "properties": {
+        "net_days": {
+          "description": "0 = payment due on delivery",
+          "minimum": 0,
+          "title": "Net Days",
+          "type": "integer"
+        },
+        "discount_pct": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Skonto in %",
+          "title": "Discount Pct"
+        },
+        "discount_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discount Days"
+        },
+        "text": {
+          "default": "",
+          "description": "The terms as the supplier or buyer said them",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "net_days"
+      ],
+      "title": "PaymentTerms",
+      "type": "object"
+    },
+    "PriceTier": {
+      "additionalProperties": false,
+      "properties": {
+        "min_qty": {
+          "exclusiveMinimum": 0,
+          "title": "Min Qty",
+          "type": "integer"
+        },
+        "unit_price": {
+          "exclusiveMinimum": 0,
+          "title": "Unit Price",
+          "type": "number"
+        },
+        "confirmed": {
+          "description": "False = not clearly confirmed on the call ⇒ assumed",
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "min_qty",
+        "unit_price",
+        "confirmed"
+      ],
+      "title": "PriceTier",
+      "type": "object"
+    },
+    "TransportMode": {
+      "enum": [
+        "road",
+        "air",
+        "sea",
+        "courier"
+      ],
+      "title": "TransportMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What one supplier call produced, extracted from its transcript.\n\nDuties are not asked on the call (suppliers rarely know them): plans take them from the\ncandidate's `duty_rate`.",
+  "properties": {
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "persona_id": {
+      "title": "Persona Id",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/CallMode"
+    },
+    "conversation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversation Id"
+    },
+    "transcript_ref": {
+      "description": "Path or id of the stored transcript",
+      "title": "Transcript Ref",
+      "type": "string"
+    },
+    "recording_consent": {
+      "title": "Recording Consent",
+      "type": "boolean"
+    },
+    "stock_now": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stock Now"
+    },
+    "max_qty_in_time": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Units deliverable within max_lead_time_days",
+      "title": "Max Qty In Time"
+    },
+    "unit_price_first": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit Price First"
+    },
+    "unit_price_final": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit Price Final"
+    },
+    "price_tiers": {
+      "items": {
+        "$ref": "#/$defs/PriceTier"
+      },
+      "title": "Price Tiers",
+      "type": "array"
+    },
+    "shipping_cost": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Per order",
+      "title": "Shipping Cost"
+    },
+    "incoterm": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Incoterm"
+    },
+    "transport_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransportMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lead_time_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lead Time Days"
+    },
+    "payment_terms": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PaymentTerms"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prepayment_required": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prepayment Required"
+    },
+    "concessions_won": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Concessions Won",
+      "type": "array"
+    },
+    "alternatives_offered": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternatives Offered",
+      "type": "array"
+    },
+    "mandate_status": {
+      "$ref": "#/$defs/MandateStatus",
+      "description": "Of the best offer that needs no commitment beyond this order"
+    },
+    "escalation_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Why a human must decide: the hard limit still broken (status escalate), or an offer outside the agent's authority, e.g. a framework contract (any status)",
+      "title": "Escalation Reason"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "persona_id",
+    "mode",
+    "transcript_ref",
+    "recording_consent",
+    "mandate_status",
+    "summary"
+  ],
+  "title": "CallResult",
+  "type": "object"
+}

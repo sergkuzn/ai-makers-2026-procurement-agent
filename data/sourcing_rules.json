@@ -1,0 +1,123 @@
+[
+  {
+    "id": "rule_cost_low_cost_search",
+    "when": {
+      "priorities.landed_cost": {
+        "gte": 3
+      }
+    },
+    "then": {
+      "search_queries": [
+        "OEM manufacturer China bulk price air freight Europe",
+        "manufacturer Poland Czech Republic Hersteller 500 Stück"
+      ]
+    },
+    "reason": "Lowest-price priority widens the search to lower-cost manufacturing regions (Asia, Eastern Europe); offers from outside the EU are compared on landed cost (freight and import duty included), so a cheap list price is not overrated."
+  },
+  {
+    "id": "rule_cost_manufacturer",
+    "when": {
+      "priorities.landed_cost": {
+        "gte": 3
+      },
+      "qty": {
+        "gte": 250
+      }
+    },
+    "then": {
+      "inferred_soft": {
+        "preferred_supplier_types": [
+          "manufacturer"
+        ]
+      },
+      "levers_in_order": [
+        "price",
+        "free_freight",
+        "skonto",
+        "split_delivery",
+        "framework_volume"
+      ]
+    },
+    "reason": "At 250+ units, direct manufacturers typically give 5–15% volume discounts, whereas catalogue suppliers rarely move beyond published price breaks."
+  },
+  {
+    "id": "rule_conflict_cost_vs_lead_time",
+    "when": {
+      "priorities.landed_cost": {
+        "gte": 3
+      },
+      "max_lead_time_days": {
+        "lte": 14
+      },
+      "allowed_regions": {
+        "is_null": true
+      }
+    },
+    "then": {
+      "conflict": {
+        "fields": [
+          "priorities.landed_cost",
+          "max_lead_time_days"
+        ],
+        "explanation": "The cheapest suppliers ship by sea (5+ weeks), which breaks your 14-day limit. Allow air freight (counted in landed cost, with duties), or search the EU only?",
+        "resolutions": [
+          {
+            "label": "Allow air freight",
+            "set": {}
+          },
+          {
+            "label": "EU only",
+            "set": {
+              "allowed_regions": [
+                "EU"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "reason": "Sea freight from Asia takes 4–6+ weeks; air freight and customs can meet 14 days only if the landed-cost advantage survives freight and duties."
+  },
+  {
+    "id": "rule_urgent_stock",
+    "when": {
+      "priorities.delivery_certainty": {
+        "gte": 3
+      }
+    },
+    "then": {
+      "inferred_soft": {
+        "preferred_supplier_types": [
+          "distributor"
+        ]
+      },
+      "levers_in_order": [
+        "split_delivery",
+        "free_freight",
+        "price",
+        "skonto"
+      ],
+      "search_queries": [
+        "in stock ab Lager distributor immediate delivery"
+      ]
+    },
+    "reason": "Build-to-order lead times are typically 2–4 weeks; authorised distributors with stock on the shelf are the fastest, and a partial delivery from stock is the first thing to ask for."
+  },
+  {
+    "id": "rule_default_target_lead_time",
+    "when": {
+      "max_lead_time_days": {
+        "gt": 14
+      },
+      "preferred_lead_time_days": {
+        "is_null": true
+      }
+    },
+    "then": {
+      "inferred_soft": {
+        "preferred_lead_time_days": 14
+      }
+    },
+    "reason": "Even when the hard deadline is relaxed beyond 14 days, preferring 14-day delivery protects against supplier slip."
+  }
+]

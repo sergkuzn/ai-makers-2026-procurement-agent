@@ -1,0 +1,8 @@
+# Everything text is stored AND checked out as LF, on every platform.
+# Without this, Windows checkouts turn every file CRLF and the next
+# commit from a Mac shows the whole file as changed.
+* text=auto eol=lf
+
+# Binaries: never converted, never diffed as text.
+*.woff2 binary
+*.png   binary

@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "Criterion": {
+      "description": "Scoring criteria (primer weights 35/25/15/15/10). Each has one matching priority.",
+      "enum": [
+        "landed_cost",
+        "delivery_certainty",
+        "technical_fit",
+        "supplier_reliability",
+        "commercial_terms"
+      ],
+      "title": "Criterion",
+      "type": "string"
+    },
+    "Origin": {
+      "description": "Where a mandate value came from.",
+      "enum": [
+        "stated",
+        "default",
+        "inferred"
+      ],
+      "title": "Origin",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One set of weights for selection (on research hints) and plans (on call results).\n\nCriterion scores are 0–10 (app/domain/scoring.py); penalties are in the same points.",
+  "properties": {
+    "weights": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Base weights (primer 35/25/15/15/10); each is scaled by the mandate's priority for the same criterion, then renormalised → Recommendation.weights_used",
+      "propertyNames": {
+        "$ref": "#/$defs/Criterion"
+      },
+      "title": "Weights",
+      "type": "object"
+    },
+    "priority_multipliers": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Priority level 0–3 → factor",
+      "title": "Priority Multipliers",
+      "type": "object"
+    },
+    "soft_miss_penalty": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Per missed soft field, by the provenance of that field",
+      "propertyNames": {
+        "$ref": "#/$defs/Origin"
+      },
+      "title": "Soft Miss Penalty",
+      "type": "object"
+    },
+    "split_penalty": {
+      "description": "Subtracted from every 2-supplier plan",
+      "minimum": 0,
+      "title": "Split Penalty",
+      "type": "number"
+    }
+  },
+  "required": [
+    "weights",
+    "priority_multipliers",
+    "soft_miss_penalty",
+    "split_penalty"
+  ],
+  "title": "ScoringConfig",
+  "type": "object"
+}

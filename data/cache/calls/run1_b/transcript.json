@@ -1,0 +1,95 @@
+{
+  "candidate_id": "cand_B",
+  "persona_id": "supplier_b",
+  "mode": "text",
+  "conversation_id": "text-b8e354c9591a",
+  "turns": [
+    {
+      "speaker": "buyer",
+      "text": "Hello, I am an AI assistant calling on behalf of Muster GmbH's purchasing team regarding an inquiry for 500 Pt100 screw-in probe, class A (IEC 60751), G1/2, length 100 mm, Ø6 mm, 4–20 mA, M12, IP67, -50…+150 °C. May I record this call for our documentation?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Sure, go ahead. For 500 units we can offer €44.00 net per unit plus €120 shipping from Linz, with delivery in about 5 days from stock, DAP Stuttgart and net 30 payment terms."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thanks, that is helpful. Could you improve the unit price toward €40.00 net for 500 units, and if possible include free freight or your best landed offer to Stuttgart?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "For 500 units, our best landed offer to Stuttgart is €43.20 net per unit with free shipping, DAP Stuttgart, and delivery in about 5 days from stock. As a distributor our margins are already tight, so we can only do net 30."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you, that helps. Could you offer 2% 10 days, net 30, or any early-payment discount you can support on this quote?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "As a distributor our margins are already tight, so we can only do net 30. We’re not able to offer any early-payment discount or Skonto on this quote."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Understood. If the full 500 cannot be optimized further, can you confirm whether a split delivery is possible within 14 days, and can you send the CE, RoHS/REACH declaration, and your ISO 9001 certificate with the quote?"
+    },
+    {
+      "speaker": "supplier",
+      "text": "Yes, a split or full delivery of 500 units is possible within 14 days, and we can supply the CE, RoHS/REACH declaration, and our ISO 9001 certificate with the quote. We do not provide EN 10204 2.2 certificates."
+    },
+    {
+      "speaker": "buyer",
+      "text": "Thank you for the details. Could you please send a written quote with the confirmed unit price, delivery dates, and terms to our purchasing team? I cannot place a binding order myself—my buyer will review all quotes and issue any official purchase order in writing. Have a great day!"
+    }
+  ],
+  "offer_checks": [
+    {
+      "offer": {
+        "unit_price": 44.0,
+        "qty": 500,
+        "lead_time_days": 5,
+        "shipping_cost": 120.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €44.24), preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask for a better unit price (our target is €40.00).",
+        "landed_total": 22120.0,
+        "landed_per_unit": 44.24,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €44.24)",
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    },
+    {
+      "offer": {
+        "unit_price": 43.2,
+        "qty": 500,
+        "lead_time_days": 5,
+        "shipping_cost": 0.0,
+        "payment_terms": "net 30",
+        "prepayment_required": false,
+        "commitment_required": false
+      },
+      "result": {
+        "decision": "counter",
+        "partial": false,
+        "reason": "Within the mandate; misses: target €40.00/unit (landed €43.20), preferred payment terms 2% 10 days, net 30. Try the next lever.",
+        "suggested_ask": "Ask for an early-payment discount (2% 10 days, net 30).",
+        "landed_total": 21600.0,
+        "landed_per_unit": 43.2,
+        "hard_breaks": [],
+        "soft_misses": [
+          "target €40.00/unit (landed €43.20)",
+          "preferred payment terms 2% 10 days, net 30"
+        ]
+      }
+    }
+  ],
+  "ref": "data/cache/calls/run1_b/transcript.json"
+}

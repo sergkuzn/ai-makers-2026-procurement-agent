@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "landed_cost": 0.35,
+    "delivery_certainty": 0.25,
+    "technical_fit": 0.15,
+    "supplier_reliability": 0.15,
+    "commercial_terms": 0.1
+  },
+  "priority_multipliers": {
+    "0": 0.5,
+    "1": 1.0,
+    "2": 1.5,
+    "3": 2.0
+  },
+  "soft_miss_penalty": {
+    "stated": 0.3,
+    "default": 0.2,
+    "inferred": 0.1
+  },
+  "split_penalty": 0.5
+}

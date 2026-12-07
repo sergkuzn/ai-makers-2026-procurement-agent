@@ -1,0 +1,45 @@
+{
+  "candidate_id": "cand_B",
+  "persona_id": "supplier_b",
+  "mode": "text",
+  "conversation_id": "text-b8e354c9591a",
+  "transcript_ref": "data/cache/calls/run1_b/transcript.json",
+  "recording_consent": true,
+  "stock_now": null,
+  "max_qty_in_time": 500,
+  "unit_price_first": 44.0,
+  "unit_price_final": 43.2,
+  "price_tiers": [
+    {
+      "min_qty": 500,
+      "unit_price": 43.2,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 0.0,
+  "incoterm": "DAP",
+  "transport_mode": null,
+  "lead_time_days": 5,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": null,
+    "discount_days": null,
+    "text": "net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "Reduced unit price from €44.00 to €43.20 net for 500 units",
+    "Waived €120 shipping / free freight to Stuttgart",
+    "Confirmed delivery within 14 days for the full 500 units",
+    "Confirmed CE, RoHS/REACH declaration, and ISO 9001 certificate availability"
+  ],
+  "alternatives_offered": [
+    "Split delivery or full delivery of 500 units within 14 days"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": null,
+  "open_questions": [
+    "EN 10204 2.2 certificate is not provided"
+  ],
+  "summary": "Supplier’s best landed offer is €43.20 net per unit DAP Stuttgart with free shipping, net 30, and delivery in about 5 days from stock. They confirmed the full 500 units can be delivered within 14 days and can provide CE, RoHS/REACH, and ISO 9001 documents, but not EN 10204 2.2 certificates."
+}

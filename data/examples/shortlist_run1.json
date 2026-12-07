@@ -1,0 +1,411 @@
+{
+  "candidates": [
+    {
+      "id": "cand_A",
+      "name": "Thermo-Sensorik GmbH",
+      "type": "manufacturer",
+      "country": "DE",
+      "contact": {
+        "phone": "+49-711-555-0101",
+        "email": "vertrieb@thermo-sensorik.example.de",
+        "url": "https://thermo-sensorik.example.de/pt100-m12"
+      },
+      "product": {
+        "name": "TS-Pt100-G12-100-420",
+        "part_no": "TS-100-A-6-100-M12",
+        "spec_match": true
+      },
+      "found_by": "Pt100 Einschraubfühler 4-20mA M12 IP67 Hersteller 500 Stück",
+      "unit_price_hint": {
+        "value": 41.9,
+        "status": "verified",
+        "source": "https://thermo-sensorik.example.de/pt100-m12",
+        "note": "List price from 100 pcs; volume price on request"
+      },
+      "stock_hint": {
+        "value": 300,
+        "status": "assumed",
+        "source": null,
+        "note": "Typical buffer stock for standard G1/2 probes"
+      },
+      "lead_time_hint": {
+        "value": 14,
+        "status": "verified",
+        "source": "https://thermo-sensorik.example.de/pt100-m12",
+        "note": "Website: 2 weeks for configured batches"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://thermo-sensorik.example.de/quality",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "verified",
+          "source": "https://thermo-sensorik.example.de/quality",
+          "note": ""
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://thermo-sensorik.example.de/quality",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "road",
+        "status": "verified",
+        "source": "https://thermo-sensorik.example.de/shipping",
+        "note": "Road freight from Baden-Württemberg"
+      }
+    },
+    {
+      "id": "cand_B",
+      "name": "Messtechnik Vertrieb GmbH",
+      "type": "distributor",
+      "country": "AT",
+      "contact": {
+        "phone": "+43-732-555-0202",
+        "email": "sales@messtechnik-linz.example.at",
+        "url": "https://messtechnik-linz.example.at/sensors/pt100"
+      },
+      "product": {
+        "name": "MT-Pt100-A-420-IP67",
+        "part_no": "MT-420-G12-100",
+        "spec_match": true
+      },
+      "found_by": "Pt100 screw-in probe class A G1/2 4-20mA M12 IP67 manufacturer bulk price",
+      "unit_price_hint": {
+        "value": 44.0,
+        "status": "verified",
+        "source": "https://messtechnik-linz.example.at/sensors/pt100",
+        "note": "Online catalogue tier for 250+ pcs"
+      },
+      "stock_hint": {
+        "value": 500,
+        "status": "verified",
+        "source": "https://messtechnik-linz.example.at/sensors/pt100",
+        "note": "Stock badge: 500 pcs in Linz"
+      },
+      "lead_time_hint": {
+        "value": 5,
+        "status": "verified",
+        "source": "https://messtechnik-linz.example.at/sensors/pt100",
+        "note": "3–5 days from Linz warehouse"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://messtechnik-linz.example.at/about",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "verified",
+          "source": "https://messtechnik-linz.example.at/about",
+          "note": ""
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://messtechnik-linz.example.at/about",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "road",
+        "status": "verified",
+        "source": "https://messtechnik-linz.example.at/shipping",
+        "note": "Road courier AT to DE"
+      }
+    },
+    {
+      "id": "cand_C",
+      "name": "EuroComponents Online AG",
+      "type": "catalogue",
+      "country": "DE",
+      "contact": {
+        "phone": "+49-40-555-0505",
+        "email": "b2b@eurocomponents.example.de",
+        "url": "https://eurocomponents.example.de/p/pt100-420-m12"
+      },
+      "product": {
+        "name": "EC-Pt100-420-100",
+        "part_no": "EC-991042",
+        "spec_match": true
+      },
+      "found_by": "Pt100 screw-in probe class A G1/2 4-20mA M12 IP67 manufacturer bulk price",
+      "unit_price_hint": {
+        "value": 49.0,
+        "status": "verified",
+        "source": "https://eurocomponents.example.de/p/pt100-420-m12",
+        "note": "Catalogue price at 500 pcs"
+      },
+      "stock_hint": {
+        "value": 1200,
+        "status": "verified",
+        "source": "https://eurocomponents.example.de/p/pt100-420-m12",
+        "note": "1,200 in stock (not reserved)"
+      },
+      "lead_time_hint": {
+        "value": 3,
+        "status": "verified",
+        "source": "https://eurocomponents.example.de/p/pt100-420-m12",
+        "note": "Express dispatch, 3 days to site"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://eurocomponents.example.de/compliance",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "verified",
+          "source": "https://eurocomponents.example.de/compliance",
+          "note": ""
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://eurocomponents.example.de/compliance",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "courier",
+        "status": "verified",
+        "source": "https://eurocomponents.example.de/shipping",
+        "note": "Free express shipping over €500"
+      }
+    },
+    {
+      "id": "cand_D",
+      "name": "Shenzhen TempTech Co., Ltd.",
+      "type": "manufacturer",
+      "country": "CN",
+      "contact": {
+        "phone": "+86-755-555-0606",
+        "email": "sales@sz-temptech.example.cn",
+        "url": "https://sz-temptech.example.cn/pt100-m12"
+      },
+      "product": {
+        "name": "TT-PT100-G12-100-420",
+        "part_no": "TT-100-420",
+        "spec_match": true
+      },
+      "found_by": "Pt100 temperature sensor 4-20mA OEM manufacturer China air freight Europe",
+      "unit_price_hint": {
+        "value": 31.5,
+        "status": "assumed",
+        "source": null,
+        "note": "Indicative EXW Shenzhen price; excludes freight and duties"
+      },
+      "stock_hint": {
+        "value": 800,
+        "status": "assumed",
+        "source": null,
+        "note": "'Large stock' claimed, no number"
+      },
+      "lead_time_hint": {
+        "value": 12,
+        "status": "verified",
+        "source": "https://sz-temptech.example.cn/shipping",
+        "note": "By air to Germany; sea freight 5+ weeks"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://sz-temptech.example.cn/certificates",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "assumed",
+          "source": null,
+          "note": "'Available on request'"
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://sz-temptech.example.cn/certificates",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "air",
+        "status": "assumed",
+        "source": null,
+        "note": "Air freight needed to meet 14 days"
+      },
+      "duty_rate": {
+        "value": 3.0,
+        "status": "assumed",
+        "source": null,
+        "note": "Estimated EU import duty for HS 9025"
+      }
+    },
+    {
+      "id": "cand_E",
+      "name": "Czujniki Sp. z o.o.",
+      "type": "manufacturer",
+      "country": "PL",
+      "contact": {
+        "phone": "+48-22-555-0404",
+        "email": "export@czujniki.example.pl",
+        "url": "https://czujniki.example.pl/en/pt100-420ma"
+      },
+      "product": {
+        "name": "CZ-PT100-G12-100-420",
+        "part_no": "CZ-100A-6-100",
+        "spec_match": true
+      },
+      "found_by": "Pt100 screw-in probe class A G1/2 4-20mA M12 IP67 manufacturer bulk price",
+      "unit_price_hint": {
+        "value": 37.5,
+        "status": "verified",
+        "source": "https://czujniki.example.pl/en/pt100-420ma",
+        "note": "Published export price at 500 pcs"
+      },
+      "stock_hint": {
+        "value": 0,
+        "status": "assumed",
+        "source": null,
+        "note": "Make-to-order"
+      },
+      "lead_time_hint": {
+        "value": 28,
+        "status": "verified",
+        "source": "https://czujniki.example.pl/en/pt100-420ma",
+        "note": "Website: 4 weeks, make-to-order"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://czujniki.example.pl/en/certs",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "verified",
+          "source": "https://czujniki.example.pl/en/certs",
+          "note": ""
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://czujniki.example.pl/en/certs",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "road",
+        "status": "assumed",
+        "source": null,
+        "note": "EU road freight"
+      }
+    },
+    {
+      "id": "cand_F",
+      "name": "AutoSens Pro GmbH",
+      "type": "distributor",
+      "country": "DE",
+      "contact": {
+        "phone": "+49-89-555-0303",
+        "email": "orders@autosens-pro.example.de",
+        "url": "https://autosens-pro.example.de/vektorsens-vs2500"
+      },
+      "product": {
+        "name": "VektorSens VS-2500 Smart Temperature Transmitter",
+        "part_no": "VS-2500",
+        "spec_match": true,
+        "spec_notes": "Premium smart transmitter (4–20 mA + IO-Link)"
+      },
+      "found_by": "Pt100 screw-in probe class A G1/2 4-20mA M12 IP67 manufacturer bulk price",
+      "unit_price_hint": {
+        "value": 185.0,
+        "status": "verified",
+        "source": "https://autosens-pro.example.de/vektorsens-vs2500",
+        "note": "Premium branded sensor"
+      },
+      "stock_hint": {
+        "value": 600,
+        "status": "verified",
+        "source": "https://autosens-pro.example.de/vektorsens-vs2500",
+        "note": "Live stock badge"
+      },
+      "lead_time_hint": {
+        "value": 5,
+        "status": "verified",
+        "source": "https://autosens-pro.example.de/vektorsens-vs2500",
+        "note": "5 days"
+      },
+      "certificates": [
+        {
+          "value": "CE",
+          "status": "verified",
+          "source": "https://autosens-pro.example.de/quality",
+          "note": ""
+        },
+        {
+          "value": "RoHS/REACH declaration",
+          "status": "verified",
+          "source": "https://autosens-pro.example.de/quality",
+          "note": ""
+        },
+        {
+          "value": "ISO 9001 supplier",
+          "status": "verified",
+          "source": "https://autosens-pro.example.de/quality",
+          "note": ""
+        }
+      ],
+      "transport_mode": {
+        "value": "road",
+        "status": "verified",
+        "source": "https://autosens-pro.example.de/shipping",
+        "note": "Domestic DE"
+      }
+    }
+  ],
+  "selection": {
+    "called": [
+      {
+        "candidate_id": "cand_D",
+        "persona_id": "supplier_d",
+        "reason": "Lowest price hint (€31.50 ex works, about €32.45 landed with the assumed 3% duty before freight); air freight can meet 14 days now that you allowed it. Price, stock and RoHS are unverified: the call checks them."
+      },
+      {
+        "candidate_id": "cand_A",
+        "persona_id": "supplier_a",
+        "reason": "German manufacturer, exact spec, all certificates verified; €41.90 list is close to the €40 target, room to negotiate."
+      },
+      {
+        "candidate_id": "cand_B",
+        "persona_id": "supplier_b",
+        "reason": "Austrian distributor with 500 verified in stock, 5 days: the fast, safe benchmark."
+      }
+    ],
+    "reserves": [],
+    "rejected": [
+      {
+        "candidate_id": "cand_C",
+        "reason": "€49 list price is above the €45/unit your €22,500 budget allows."
+      },
+      {
+        "candidate_id": "cand_E",
+        "reason": "4-week make-to-order and no stock: cannot deliver within 14 days."
+      },
+      {
+        "candidate_id": "cand_F",
+        "reason": "€185/unit premium transmitter, far above the €45/unit budget."
+      }
+    ]
+  }
+}

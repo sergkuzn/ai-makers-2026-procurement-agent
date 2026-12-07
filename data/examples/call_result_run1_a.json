@@ -1,0 +1,46 @@
+{
+  "candidate_id": "cand_A",
+  "persona_id": "supplier_a",
+  "mode": "voice",
+  "conversation_id": "conv_run1_a",
+  "transcript_ref": "runs/transcripts/conv_run1_a.json",
+  "recording_consent": true,
+  "stock_now": 300,
+  "max_qty_in_time": 500,
+  "unit_price_first": 41.9,
+  "unit_price_final": 40.8,
+  "price_tiers": [
+    {
+      "min_qty": 300,
+      "unit_price": 41.9,
+      "confirmed": true
+    },
+    {
+      "min_qty": 500,
+      "unit_price": 40.8,
+      "confirmed": true
+    }
+  ],
+  "shipping_cost": 150.0,
+  "incoterm": "DAP",
+  "transport_mode": "road",
+  "lead_time_days": 14,
+  "payment_terms": {
+    "net_days": 30,
+    "discount_pct": 2,
+    "discount_days": 10,
+    "text": "2% 10 days, net 30"
+  },
+  "prepayment_required": false,
+  "concessions_won": [
+    "unit price €41.90 → €40.80 at 500 pcs"
+  ],
+  "alternatives_offered": [
+    "€39.50/unit with a 2,000-unit/year framework contract",
+    "300 units within 10 days"
+  ],
+  "mandate_status": "within",
+  "escalation_reason": "€39.50/unit (€19,900 incl. shipping) only with a 2,000-unit/year framework contract: a commitment outside the agent's authority.",
+  "open_questions": [],
+  "summary": "Thermo-Sensorik came down from €41.90 to €40.80 (+€150 shipping, 2% Skonto 10 days / net 30, 500 units in 14 days): €20,550, within budget but above the €40 target. It offered €39.50 only with a 2,000-unit/year framework contract, so the agent said it must check with its buyer."
+}
